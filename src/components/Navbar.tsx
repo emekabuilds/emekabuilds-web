@@ -28,19 +28,84 @@ export function Navbar() {
               href="#"
               className="flex items-center gap-2.5 text-[#121212] transition-opacity hover:opacity-80"
             >
-              {/* Clean geometric monogram mark */}
-              <svg
-                width="20"
-                height="20"
+              {/* Continuous Live-Motion Geometric Monogram Mark */}
+              <motion.svg
+                width="22"
+                height="22"
                 viewBox="0 0 20 20"
                 fill="none"
                 aria-hidden="true"
+                animate={{ rotate: [0, 90, 180, 270, 360] }}
+                transition={{
+                  duration: 14,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
               >
-                <rect x="2" y="2" width="7" height="7" rx="2" fill="#202020" />
-                <rect x="11" y="2" width="7" height="7" rx="2" fill="#9dcad1" />
-                <rect x="2" y="11" width="7" height="7" rx="2" fill="#dfb59d" />
-                <rect x="11" y="11" width="7" height="7" rx="2" fill="#202020" />
-              </svg>
+                <motion.rect
+                  x="2"
+                  y="2"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  fill="#202020"
+                  animate={{ scale: [1, 0.82, 1], rx: [2, 3.5, 2] }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  style={{ transformOrigin: "5.5px 5.5px" }}
+                />
+                <motion.rect
+                  x="11"
+                  y="2"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  fill="#9dcad1"
+                  animate={{ scale: [0.85, 1.05, 0.85], rx: [3.5, 2, 3.5] }}
+                  transition={{
+                    duration: 2.8,
+                    delay: 0.7,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  style={{ transformOrigin: "14.5px 5.5px" }}
+                />
+                <motion.rect
+                  x="2"
+                  y="11"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  fill="#dfb59d"
+                  animate={{ scale: [0.85, 1.05, 0.85], rx: [3.5, 2, 3.5] }}
+                  transition={{
+                    duration: 2.8,
+                    delay: 1.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  style={{ transformOrigin: "5.5px 14.5px" }}
+                />
+                <motion.rect
+                  x="11"
+                  y="11"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  fill="#202020"
+                  animate={{ scale: [1, 0.82, 1], rx: [2, 3.5, 2] }}
+                  transition={{
+                    duration: 2.8,
+                    delay: 2.1,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  style={{ transformOrigin: "14.5px 14.5px" }}
+                />
+              </motion.svg>
               <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#121212]">
                 EMEKABUILDS
               </span>

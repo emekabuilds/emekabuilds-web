@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useSpring,
+} from "framer-motion";
 
 const views = [
   {
@@ -58,13 +64,41 @@ const views = [
   },
 ];
 
+const marqueeItems = [
+  "AI Lead Qualification",
+  "Autonomous Support Agents",
+  "Next.js Web Platforms",
+  "Square & Stripe Webhooks",
+  "CRM & Slack Sync",
+  "Custom Internal Tools",
+  "Vercel Cloud Architecture",
+  "Document & Data Extraction",
+];
+
 export function Hero() {
   const [activeTab, setActiveTab] = useState(0);
   const current = views[activeTab];
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+  });
+
+  const showcaseY = useTransform(smoothProgress, [0, 1], [0, -48]);
+  const showcaseScale = useTransform(smoothProgress, [0, 1], [1, 0.96]);
 
   return (
-    <section className="relative overflow-hidden rounded-b-[40px] bg-white pb-20 pt-[148px] md:rounded-b-[48px] md:pb-28 md:pt-[176px]">
-      {/* Kinso-style Dual Painterly Ambient Mesh (No Grids, No Neon) */}
+    <section
+      ref={sectionRef}
+      className="relative overflow-x-clip rounded-b-[40px] bg-white pb-16 pt-[148px] md:rounded-b-[48px] md:pb-24 md:pt-[176px]"
+    >
+      {/* Kinso-style Dual Painterly Ambient Mesh */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -80,9 +114,9 @@ export function Hero() {
         {/* Centered Dual-Weight Editorial Headline */}
         <div className="mx-auto max-w-[780px] text-center">
           <motion.h1
-            initial={{ opacity: 0, filter: "blur(6px)", y: 12 }}
+            initial={{ opacity: 0, filter: "blur(8px)", y: 24 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 0.85, ease: [0.39, 0.575, 0.565, 1] }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="text-black"
           >
             <span className="block text-[38px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[52px] sm:leading-[1.12]">
@@ -94,13 +128,9 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, filter: "blur(6px)", y: 10 }}
+            initial={{ opacity: 0, filter: "blur(6px)", y: 18 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-            transition={{
-              duration: 0.85,
-              delay: 0.14,
-              ease: [0.39, 0.575, 0.565, 1],
-            }}
+            transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-5 max-w-[600px] text-[16px] leading-[1.45] tracking-[-0.2px] text-[#6F6F6F] md:text-[19px]"
           >
             Emeka Builds designs autonomous AI workflows, CRM integrations, and
@@ -110,42 +140,39 @@ export function Hero() {
 
           {/* Crisp Primary & Secondary Actions */}
           <motion.div
-            initial={{ opacity: 0, filter: "blur(6px)", y: 10 }}
-            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-            transition={{
-              duration: 0.85,
-              delay: 0.24,
-              ease: [0.39, 0.575, 0.565, 1],
-            }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
-            <a
+            <motion.a
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="#contact"
-              className="inline-flex h-[40px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium tracking-[-0.14px] text-white shadow-framer transition-all hover:bg-black active:scale-[0.98]"
+              className="inline-flex h-[42px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium tracking-[-0.14px] text-white shadow-framer transition-colors hover:bg-black"
             >
               Start a project
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="#work"
-              className="inline-flex h-[40px] items-center justify-center rounded-[10px] bg-white/75 px-6 text-[14px] font-medium tracking-[-0.14px] text-[#202020] shadow-framer backdrop-blur-sm transition-all hover:bg-white active:scale-[0.98]"
+              className="inline-flex h-[42px] items-center justify-center rounded-[10px] bg-white/80 px-6 text-[14px] font-medium tracking-[-0.14px] text-[#202020] shadow-framer backdrop-blur-sm transition-colors hover:bg-white"
             >
-              View our work
-            </a>
+              Tour our work
+            </motion.a>
           </motion.div>
         </div>
 
-        {/* Clean 4K-Crisp Desktop Product Showcase */}
+        {/* Scroll-Linked Parallax Desktop Product Showcase */}
         <motion.div
-          initial={{ opacity: 0, filter: "blur(8px)", y: 24 }}
+          style={{ y: showcaseY, scale: showcaseScale }}
+          initial={{ opacity: 0, filter: "blur(10px)", y: 40 }}
           animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          transition={{
-            duration: 0.95,
-            delay: 0.34,
-            ease: [0.39, 0.575, 0.565, 1],
-          }}
+          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mt-14 max-w-[960px]"
         >
-          <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-white/90 shadow-framer-soft backdrop-blur-xl">
+          <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-white/92 shadow-framer-soft backdrop-blur-xl">
             {/* Minimal macOS-style Bar + View Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] bg-[#FAFAFA]/90 px-5 py-3.5">
               <div className="flex items-center gap-2">
@@ -175,14 +202,14 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Crisp Editorial Product Table / Feed */}
+            {/* Crisp Editorial Product Feed */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="p-6 sm:p-8"
               >
                 <div className="flex flex-col justify-between gap-2 border-b border-black/[0.06] pb-5 sm:flex-row sm:items-end">
@@ -200,9 +227,12 @@ export function Hero() {
                 </div>
 
                 <div className="mt-4 divide-y divide-black/[0.06]">
-                  {current.rows.map((row) => (
-                    <div
+                  {current.rows.map((row, idx) => (
+                    <motion.div
                       key={row.source}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.4, delay: idx * 0.08 }}
                       className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center sm:gap-5">
@@ -221,13 +251,27 @@ export function Hero() {
                           {row.time}
                         </span>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </motion.div>
+
+        {/* Smooth Continuous Capabilities Marquee (Kinso-style faded edges) */}
+        <div className="relative mx-auto mt-14 max-w-[960px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="animate-marquee flex items-center gap-4 py-2">
+            {[...marqueeItems, ...marqueeItems].map((item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="shrink-0 rounded-full bg-white/80 px-4 py-2 text-[13px] font-medium text-[#202020] shadow-framer backdrop-blur-sm"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
