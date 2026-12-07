@@ -21,19 +21,10 @@ interface Project {
   repoUrl: string;
   liveUrl: string;
   displayUrl: string;
+  embedBlocked?: boolean;
 }
 
 const projects: Project[] = [
-  {
-    name: "Sermon AI",
-    category: "AI & Automation",
-    summary:
-      "AI-powered sermon transcription, scripture indexing, and searchable media library built for fast discovery.",
-    stack: "Next.js · Prisma · PostgreSQL",
-    repoUrl: "https://github.com/emekabuilds/sermon-ai",
-    liveUrl: "https://sermon-ai-nu.vercel.app",
-    displayUrl: "sermon-ai-nu.vercel.app",
-  },
   {
     name: "5 Senses Cuisine",
     category: "Commerce & Events",
@@ -53,6 +44,17 @@ const projects: Project[] = [
     repoUrl: "https://github.com/emekabuilds/rmevents",
     liveUrl: "https://www.rmeventsexperience.com",
     displayUrl: "rmeventsexperience.com",
+  },
+  {
+    name: "Sermon AI",
+    category: "AI & Automation",
+    summary:
+      "AI-powered sermon transcription, scripture indexing, and searchable media library built for fast discovery.",
+    stack: "Next.js · Prisma · PostgreSQL",
+    repoUrl: "https://github.com/emekabuilds/sermon-ai",
+    liveUrl: "https://sermon-ai-nu.vercel.app",
+    displayUrl: "sermon-ai-nu.vercel.app",
+    embedBlocked: true,
   },
   {
     name: "JMB Tickets",
@@ -350,7 +352,7 @@ export function Portfolio() {
                         </div>
                       </div>
 
-                      {/* Live Interactive Website Viewport (Zoomed out & Scrollbar Clipped) */}
+                      {/* Live Interactive Website Viewport (Exact 100% width after 0.75x scale — zero right-side cut-off) */}
                       <div className="relative flex-1 overflow-hidden bg-white">
                         <AnimatePresence mode="wait">
                           <motion.div
@@ -361,18 +363,62 @@ export function Portfolio() {
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             className="h-full w-full overflow-hidden bg-white"
                           >
-                            <iframe
-                              src={activeProject.liveUrl}
-                              title={`${activeProject.name} mobile preview`}
-                              className="origin-top-left border-0 bg-white"
-                              style={{
-                                width: "calc(133.33% + 20px)",
-                                height: "133.33%",
-                                transform: "scale(0.75)",
-                              }}
-                              loading="lazy"
-                              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                            />
+                            {activeProject.embedBlocked ? (
+                              <div className="flex h-full flex-col justify-between bg-[#FAFAFA] p-5 text-left">
+                                <div>
+                                  <span className="inline-block rounded-full bg-black/[0.06] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#202020]">
+                                    {activeProject.category}
+                                  </span>
+                                  <h4 className="mt-3 text-[20px] font-semibold tracking-tight text-[#121212]">
+                                    {activeProject.name}
+                                  </h4>
+                                  <p className="mt-2 text-[12.5px] leading-relaxed text-[#6F6F6F]">
+                                    {activeProject.summary}
+                                  </p>
+                                  <div className="mt-4 space-y-2">
+                                    <div className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/[0.05]">
+                                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6F6F6F]">
+                                        AI Pipeline
+                                      </p>
+                                      <p className="mt-0.5 text-[12px] font-medium text-[#121212]">
+                                        YouTube &amp; Audio → Transcript → Scripture Index
+                                      </p>
+                                    </div>
+                                    <div className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/[0.05]">
+                                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6F6F6F]">
+                                        Stack
+                                      </p>
+                                      <p className="mt-0.5 text-[12px] font-medium text-[#121212]">
+                                        {activeProject.stack}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <a
+                                  href={activeProject.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#202020] py-2.5 text-[12px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                                >
+                                  Open {activeProject.name}
+                                  <ArrowUpRight className="h-3.5 w-3.5" />
+                                </a>
+                              </div>
+                            ) : (
+                              <iframe
+                                src={activeProject.liveUrl}
+                                title={`${activeProject.name} mobile preview`}
+                                className="origin-top-left border-0 bg-white"
+                                style={{
+                                  width: "412px",
+                                  height: "146%",
+                                  transform: "scale(0.685)",
+                                }}
+                                loading="lazy"
+                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                              />
+                            )}
                           </motion.div>
                         </AnimatePresence>
                       </div>
