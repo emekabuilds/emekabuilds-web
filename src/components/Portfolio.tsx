@@ -406,18 +406,21 @@ export function Portfolio() {
                                 </a>
                               </div>
                             ) : (
-                              <iframe
-                                src={activeProject.liveUrl}
-                                title={`${activeProject.name} mobile preview`}
-                                className="origin-top-left border-0 bg-white"
-                                style={{
-                                  width: "412px",
-                                  height: "146%",
-                                  transform: "scale(0.685)",
-                                }}
-                                loading="lazy"
-                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                              />
+                              <div className="relative h-full w-full overflow-hidden bg-white">
+                                <iframe
+                                  src={activeProject.liveUrl}
+                                  title={`${activeProject.name} mobile preview`}
+                                  className="absolute top-0 left-1/2 border-0 bg-white"
+                                  style={{
+                                    width: "390px",
+                                    height: "136%",
+                                    transform: "translateX(-50%) scale(0.736)",
+                                    transformOrigin: "top center",
+                                  }}
+                                  loading="lazy"
+                                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                                />
+                              </div>
                             )}
                           </motion.div>
                         </AnimatePresence>
