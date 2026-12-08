@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { ContactForm } from "@/components/ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Discuss your AI automation project, custom software build, or AI product enquiry with Emeka Builds.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  return (
+    <main className="min-h-screen bg-white text-[#202020]">
+      {/* Page Hero */}
+      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-12 pt-[148px] md:rounded-b-[48px] md:pb-16 md:pt-[172px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `
+              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.6) 0%, rgba(218, 246, 247, 0.28) 55%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.65) 0%, rgba(236, 205, 186, 0.32) 52%, rgba(255, 255, 255, 0) 100%)
+            `,
+          }}
+        />
+        <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
+          <div className="max-w-[680px]">
+            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
+              Start a Conversation
+            </span>
+            <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
+              <span className="block font-semibold">Discuss your project,</span>
+              <span className="block font-normal text-[#202020]">
+                with clear next steps.
+              </span>
+            </h1>
+            <p className="mt-4 text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
+              Share the process you want to automate or the software you want to
+              build. We work with businesses in Nigeria and internationally.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Form + Direct Contact Info */}
+      <section className="py-12 pb-24 md:py-16 md:pb-32">
+        <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <ContactForm />
+            </div>
+
+            <aside className="space-y-6 lg:col-span-4">
+              <div className="card-light rounded-[24px] p-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                  Direct Contact
+                </p>
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <p className="text-[12px] text-[#6F6F6F]">Email</p>
+                    <a
+                      href="mailto:emekabuilds3@gmail.com"
+                      className="mt-0.5 block text-[15px] font-semibold text-[#121212] hover:underline"
+                    >
+                      emekabuilds3@gmail.com
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-[12px] text-[#6F6F6F]">GitHub</p>
+                    <a
+                      href="https://github.com/emekabuilds"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-flex items-center gap-1 text-[15px] font-semibold text-[#121212] hover:underline"
+                    >
+                      github.com/emekabuilds
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-[12px] text-[#6F6F6F]">Availability</p>
+                    <p className="mt-0.5 text-[14px] text-[#202020]">
+                      Serving clients in Nigeria (WAT) and internationally.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-[24px] bg-[#111111] p-7 text-white">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/50">
+                  What happens next
+                </p>
+                <ol className="mt-4 space-y-3 text-[13.5px] leading-[1.55] text-white/80">
+                  <li>1. We review your enquiry and operational context.</li>
+                  <li>
+                    2. We reply via your preferred channel to schedule a focused
+                    discovery discussion.
+                  </li>
+                  <li>
+                    3. You receive a clear technical recommendation and scope.
+                  </li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
