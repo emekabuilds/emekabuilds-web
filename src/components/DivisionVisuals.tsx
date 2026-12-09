@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 
 export function AutomationVectorVisual() {
   return (
-    <div className="relative flex h-full min-h-[220px] w-full items-center justify-center p-6">
+    <div className="relative flex w-full items-center justify-center px-4 pb-8 pt-2 lg:h-full lg:min-h-[220px] lg:p-6">
       <svg
         viewBox="0 0 360 220"
+        preserveAspectRatio="xMidYMid meet"
         fill="none"
-        className="w-full max-w-[340px]"
+        className="h-auto w-full max-w-[340px]"
         aria-hidden="true"
       >
         {/* Connecting Paths */}
