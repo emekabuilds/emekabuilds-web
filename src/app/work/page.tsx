@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PROJECTS } from "@/lib/projects";
 import { Portfolio } from "@/components/Portfolio";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -9,103 +11,6 @@ export const metadata: Metadata = {
     "Explore AI automation pipelines, proprietary AI products, and full-stack web platforms built by Emeka Builds.",
   alternates: { canonical: "/work" },
 };
-
-const caseStudies = [
-  {
-    name: "AI-Powered Social Media Publishing Automation",
-    category: "AI Automation",
-    status: "Built & Demonstrated",
-    problem:
-      "Preparing captions, formatting media, and publishing consistently across social platforms manually consumes hours every week.",
-    solution:
-      "An automated content publishing pipeline that structures content inputs, assists with formatting and metadata, and handles scheduled posting.",
-    howItWorks:
-      "Content items enter the workflow → AI formats copy and hashtags according to channel rules → posts are queued and published automatically.",
-    tech: "AI Workflows · Platform APIs · Automation Pipelines",
-  },
-  {
-    name: "Sermon AI",
-    category: "AI Product",
-    status: "In Active Development",
-    problem:
-      "Long-form church sermons on YouTube contain valuable teachings, but listeners struggle to search for specific topics or find exact moments.",
-    solution:
-      "An AI-powered sermon intelligence platform that indexes sermon transcripts and answers natural-language questions grounded in actual messages.",
-    howItWorks:
-      "YouTube sermons are indexed into a structured database → users ask questions in plain language → the system returns source-grounded answers with video timestamp references.",
-    tech: "Next.js · TypeScript · Prisma · PostgreSQL",
-    liveUrl: "https://sermon-ai-nu.vercel.app",
-    repoUrl: "https://github.com/emekabuilds/sermon-ai",
-  },
-  {
-    name: "TikTok Repost Management Automation",
-    category: "AI & Browser Automation",
-    status: "Built & Demonstrated",
-    problem:
-      "Managing or cleaning up large volumes of TikTok reposts manually requires repetitive clicking with no native bulk-management interface.",
-    solution:
-      "A controlled browser automation workflow that systematically detects and manages reposted items with clear execution feedback.",
-    howItWorks:
-      "Runs within an authenticated browser session → identifies reposted items in batches → executes controlled cleanup actions with logging.",
-    tech: "Browser Automation · JavaScript",
-  },
-  {
-    name: "5 Senses Cuisine",
-    category: "Full-Stack Web Platform",
-    status: "Live in Production",
-    problem:
-      "Needed a dedicated digital storefront for corporate catering orders with reliable payment confirmation and customer communication.",
-    solution:
-      "Built a full-stack Next.js ordering platform integrated with Square payment webhooks and automated email workflows.",
-    howItWorks:
-      "Customers browse corporate catering packages and check out → Square webhooks verify payment events → order confirmations and notifications are triggered automatically.",
-    tech: "Next.js · TypeScript · Square API · Resend · Vercel",
-    liveUrl: "https://www.5sensescuisine.com",
-    repoUrl: "https://github.com/emekabuilds/5senses",
-  },
-  {
-    name: "JMB Tickets",
-    category: "Full-Stack Web Platform",
-    status: "Live in Production",
-    problem:
-      "Event organizers needed a trustworthy online ticketing flow with verifiable QR tickets and smooth local payment support.",
-    solution:
-      "Engineered a complete ticketing platform with Paystack checkout, cryptographic QR ticket signing, and gate scanner verification.",
-    howItWorks:
-      "Attendees purchase tickets via Paystack → signed QR tickets are issued → gate staff scan and validate tickets securely at entry.",
-    tech: "Next.js · TypeScript · Paystack · Prisma · Vercel",
-    liveUrl: "https://jmbtickets.vercel.app",
-    repoUrl: "https://github.com/emekabuilds/jmbticket2",
-  },
-  {
-    name: "Finesse Touch",
-    category: "Full-Stack Web Platform",
-    status: "Live in Production",
-    problem:
-      "Required a clean service booking experience paired with verified payment webhooks and searchable admin management.",
-    solution:
-      "Built a Next.js web application with Square webhook signature verification and a structured admin search interface.",
-    howItWorks:
-      "Bookings and payments flow through Square → webhook verification updates internal records → admins search and manage orders from one dashboard.",
-    tech: "Next.js · TypeScript · Square Webhooks · Tailwind CSS",
-    liveUrl: "https://finesse-touch.vercel.app",
-    repoUrl: "https://github.com/emekabuilds/finesse-touch",
-  },
-  {
-    name: "RM Events",
-    category: "Web Platform",
-    status: "Live in Production",
-    problem:
-      "Needed an elevated, mobile-friendly digital showcase to present event services clearly to prospective clients.",
-    solution:
-      "Designed and deployed a responsive React web platform focused on clean presentation and fast loading.",
-    howItWorks:
-      "Visitors explore event services and portfolio highlights across mobile and desktop and submit enquiries directly.",
-    tech: "React · Vite · Vercel",
-    liveUrl: "https://www.rmeventsexperience.com",
-    repoUrl: "https://github.com/emekabuilds/rmevents",
-  },
-];
 
 export default function WorkPage() {
   return (
@@ -134,9 +39,8 @@ export default function WorkPage() {
               </span>
             </h1>
             <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              Every project below is a real system we built—spanning AI
-              automation workflows, proprietary products, and full-stack web
-              platforms.
+              Every project below has its own detailed case study covering the
+              problem, solution, system architecture, and verified technologies.
             </p>
           </div>
         </div>
@@ -145,50 +49,66 @@ export default function WorkPage() {
       {/* Interactive iOS Tour */}
       <Portfolio />
 
-      {/* Detailed Structured Case Studies */}
+      {/* All Individual Case Study Cards */}
       <section className="border-t border-black/[0.06] bg-[#FAFAFA] py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="max-w-[640px]">
             <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
-              Technical breakdowns
+              All case studies
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.55] text-[#6F6F6F]">
-              The problem each build addressed, how the system works, and the
-              verified technologies used.
+              Open any project to read the full technical breakdown.
             </p>
           </div>
 
-          <div className="mt-12 space-y-6">
-            {caseStudies.map((cs) => (
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {PROJECTS.map((cs) => (
               <article
-                key={cs.name}
-                className="card-light rounded-[26px] p-7 sm:p-9"
+                key={cs.slug}
+                className="card-light flex flex-col justify-between rounded-[26px] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/[0.06] pb-5">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
-                        {cs.category}
-                      </span>
-                      <span className="text-black/20">·</span>
-                      <span className="text-[11px] font-medium text-[#202020]">
-                        {cs.status}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-[#121212]">
-                      {cs.name}
-                    </h3>
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                      {cs.category}
+                    </span>
+                    <span className="text-[11.5px] font-medium text-[#202020]">
+                      {cs.status}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-4">
+                  <h3 className="mt-3 text-[21px] font-semibold tracking-[-0.02em] text-[#121212]">
+                    <Link
+                      href={`/work/${cs.slug}`}
+                      className="hover:underline"
+                    >
+                      {cs.name}
+                    </Link>
+                  </h3>
+
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#6F6F6F]">
+                    {cs.summary}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
+                  <Link
+                    href={`/work/${cs.slug}`}
+                    className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#121212] hover:underline"
+                  >
+                    Read case study
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+
+                  <div className="flex items-center gap-3">
                     {cs.liveUrl && (
                       <a
                         href={cs.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-[8px] bg-[#202020] px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-black"
+                        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#6F6F6F] hover:text-[#121212]"
                       >
-                        Live site
+                        Live
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
@@ -197,48 +117,12 @@ export default function WorkPage() {
                         href={cs.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[13px] font-medium text-[#6F6F6F] hover:text-[#121212]"
+                        className="text-[12.5px] font-medium text-[#6F6F6F] hover:text-[#121212]"
                       >
-                        GitHub →
+                        GitHub
                       </a>
                     )}
                   </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
-                      Problem
-                    </p>
-                    <p className="mt-1.5 text-[14px] leading-[1.6] text-[#202020]">
-                      {cs.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
-                      Solution
-                    </p>
-                    <p className="mt-1.5 text-[14px] leading-[1.6] text-[#202020]">
-                      {cs.solution}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
-                      How It Works
-                    </p>
-                    <p className="mt-1.5 text-[14px] leading-[1.6] text-[#202020]">
-                      {cs.howItWorks}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 border-t border-black/[0.06] pt-4">
-                  <span className="text-[12.5px] font-medium text-[#6F6F6F]">
-                    Verified stack:{" "}
-                    <strong className="font-medium text-[#121212]">
-                      {cs.tech}
-                    </strong>
-                  </span>
                 </div>
               </article>
             ))}

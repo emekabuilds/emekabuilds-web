@@ -12,107 +12,11 @@ import {
   RotateCw,
   Wifi,
 } from "lucide-react";
+import { PROJECTS, type ProjectCategory } from "@/lib/projects";
 
-type Category = "All" | "AI & Automation" | "AI Product" | "Web Platforms";
+type Category = "All" | ProjectCategory;
 
-interface Project {
-  name: string;
-  category: Exclude<Category, "All">;
-  summary: string;
-  workflowSteps?: string[];
-  stack: string;
-  repoUrl?: string;
-  liveUrl?: string;
-  displayUrl: string;
-  embedBlocked?: boolean;
-}
-
-const projects: Project[] = [
-  {
-    name: "AI Social Media Publishing Automation",
-    category: "AI & Automation",
-    summary:
-      "End-to-end automated content pipeline that prepares, formats, and schedules social media posts across channels—reducing repetitive manual publishing work.",
-    workflowSteps: [
-      "Content intake & formatting",
-      "AI caption & metadata generation",
-      "Automated scheduling & publishing",
-    ],
-    stack: "AI Workflows · API Integrations · Automation",
-    displayUrl: "automation · social-publishing",
-    embedBlocked: true,
-  },
-  {
-    name: "Sermon AI",
-    category: "AI Product",
-    summary:
-      "An AI-powered sermon intelligence platform that allows people to ask questions about church messages and discover answers grounded in actual sermons, with references to relevant video timestamps.",
-    workflowSteps: [
-      "YouTube sermon indexing",
-      "Natural-language question search",
-      "Source-grounded answers & timestamps",
-    ],
-    stack: "Next.js · Prisma · PostgreSQL",
-    repoUrl: "https://github.com/emekabuilds/sermon-ai",
-    liveUrl: "https://sermon-ai-nu.vercel.app",
-    displayUrl: "sermon-ai-nu.vercel.app",
-    embedBlocked: true,
-  },
-  {
-    name: "TikTok Repost Management Automation",
-    category: "AI & Automation",
-    summary:
-      "Automated browser workflow built to manage, audit, and clean up TikTok reposts systematically without tedious manual clicking.",
-    workflowSteps: [
-      "Session-aware browser automation",
-      "Batch repost detection & filtering",
-      "Controlled execution & logging",
-    ],
-    stack: "Browser Automation · JavaScript",
-    displayUrl: "automation · tiktok-repost-manager",
-    embedBlocked: true,
-  },
-  {
-    name: "5 Senses Cuisine",
-    category: "Web Platforms",
-    summary:
-      "Corporate catering ordering platform with automated Square payment webhooks, delivery coordination, and structured email workflows.",
-    stack: "Next.js · Square API · Resend",
-    repoUrl: "https://github.com/emekabuilds/5senses",
-    liveUrl: "https://www.5sensescuisine.com",
-    displayUrl: "5sensescuisine.com",
-  },
-  {
-    name: "RM Events",
-    category: "Web Platforms",
-    summary:
-      "Event showcase and booking platform designed for clear visual presentation and responsive mobile browsing.",
-    stack: "React · Vite · Vercel",
-    repoUrl: "https://github.com/emekabuilds/rmevents",
-    liveUrl: "https://www.rmeventsexperience.com",
-    displayUrl: "rmeventsexperience.com",
-  },
-  {
-    name: "JMB Tickets",
-    category: "Web Platforms",
-    summary:
-      "Full-stack event ticketing system featuring cryptographic QR ticket signing, gate scanner verification, and Paystack checkout.",
-    stack: "Next.js · TypeScript · Paystack",
-    repoUrl: "https://github.com/emekabuilds/jmbticket2",
-    liveUrl: "https://jmbtickets.vercel.app",
-    displayUrl: "jmbtickets.vercel.app",
-  },
-  {
-    name: "Finesse Touch",
-    category: "Web Platforms",
-    summary:
-      "Service booking and payment platform with Square webhook verification and an admin search dashboard.",
-    stack: "Next.js · Square Webhooks · Tailwind",
-    repoUrl: "https://github.com/emekabuilds/finesse-touch",
-    liveUrl: "https://finesse-touch.vercel.app",
-    displayUrl: "finesse-touch.vercel.app",
-  },
-];
+const featuredProjects = PROJECTS.filter((p) => p.featuredOnHome);
 
 const categories: Category[] = [
   "All",
@@ -128,8 +32,8 @@ export function Portfolio() {
 
   const filtered =
     selectedCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      ? featuredProjects
+      : featuredProjects.filter((p) => p.category === selectedCategory);
 
   const safeIndex = activeIndex >= filtered.length ? 0 : activeIndex;
   const activeProject = filtered[safeIndex];
@@ -194,7 +98,7 @@ export function Portfolio() {
           })}
         </div>
 
-        {/* 50/50 Interactive Tour: Project Selector (Left) + Sleek iOS Safari Frame (Right) */}
+        {/* 50/50 Interactive Tour */}
         <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Clean Project Selector List */}
           <div className="lg:col-span-6">
@@ -202,13 +106,20 @@ export function Portfolio() {
               {filtered.map((project, idx) => {
                 const isActive = idx === safeIndex;
                 return (
-                  <motion.button
-                    key={project.name}
-                    type="button"
+                  <motion.div
+                    key={project.slug}
                     whileHover={{ x: isActive ? 0 : 4 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
                     onClick={() => setActiveIndex(idx)}
-                    className={`w-full rounded-[20px] p-5 text-left transition-all duration-200 ${
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveIndex(idx);
+                      }
+                    }}
+                    className={`w-full cursor-pointer rounded-[20px] p-5 text-left transition-all duration-200 ${
                       isActive
                         ? "card-light ring-1 ring-black/10"
                         : "border border-transparent bg-transparent hover:bg-black/[0.025]"
@@ -245,9 +156,14 @@ export function Portfolio() {
                             {project.summary}
                           </p>
                           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pl-7">
-                            <span className="text-[12px] font-medium text-[#202020]">
-                              {project.stack}
-                            </span>
+                            <Link
+                              href={`/work/${project.slug}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#121212] hover:underline"
+                            >
+                              Read case study
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
                             <div className="flex items-center gap-4">
                               {project.liveUrl && (
                                 <a
@@ -255,7 +171,7 @@ export function Portfolio() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#121212] hover:underline"
+                                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6F6F6F] hover:text-[#121212]"
                                 >
                                   Live site
                                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -277,7 +193,7 @@ export function Portfolio() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.button>
+                  </motion.div>
                 );
               })}
             </div>
@@ -287,7 +203,7 @@ export function Portfolio() {
                 href="/work"
                 className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#121212] hover:underline"
               >
-                View full case studies &amp; technical breakdowns
+                View all {PROJECTS.length} case studies
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -357,7 +273,7 @@ export function Portfolio() {
                       <div className="relative flex-1 overflow-hidden bg-white">
                         <AnimatePresence mode="wait">
                           <motion.div
-                            key={`${activeProject.name}-${reloadKey}`}
+                            key={`${activeProject.slug}-${reloadKey}`}
                             initial={{ opacity: 0, scale: 0.985 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 1.015 }}
@@ -377,44 +293,30 @@ export function Portfolio() {
                                     {activeProject.summary}
                                   </p>
 
-                                  {activeProject.workflowSteps && (
-                                    <div className="mt-4 space-y-2">
-                                      {activeProject.workflowSteps.map((step, i) => (
-                                        <div
-                                          key={step}
-                                          className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-sm ring-1 ring-black/[0.05]"
-                                        >
-                                          <span className="text-[10px] font-semibold text-[#6F6F6F]">
-                                            0{i + 1}
-                                          </span>
-                                          <span className="text-[12px] font-medium text-[#121212]">
-                                            {step}
-                                          </span>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  )}
+                                  <div className="mt-4 space-y-2">
+                                    {activeProject.howItWorks.map((step) => (
+                                      <div
+                                        key={step.step}
+                                        className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-sm ring-1 ring-black/[0.05]"
+                                      >
+                                        <span className="text-[10px] font-semibold text-[#6F6F6F]">
+                                          {step.step}
+                                        </span>
+                                        <span className="text-[12px] font-medium text-[#121212]">
+                                          {step.title}
+                                        </span>
+                                      </div>
+                                    ))}
+                                  </div>
                                 </div>
 
-                                {activeProject.liveUrl ? (
-                                  <a
-                                    href={activeProject.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#202020] py-2.5 text-[12px] font-medium text-white shadow-framer transition-colors hover:bg-black"
-                                  >
-                                    Open {activeProject.name}
-                                    <ArrowUpRight className="h-3.5 w-3.5" />
-                                  </a>
-                                ) : (
-                                  <Link
-                                    href="/work"
-                                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#202020] py-2.5 text-[12px] font-medium text-white shadow-framer transition-colors hover:bg-black"
-                                  >
-                                    View Case Study
-                                    <ArrowRight className="h-3.5 w-3.5" />
-                                  </Link>
-                                )}
+                                <Link
+                                  href={`/work/${activeProject.slug}`}
+                                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#202020] py-2.5 text-[12px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                                >
+                                  Read Case Study
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
                               </div>
                             ) : (
                               <div className="relative h-full w-full overflow-hidden bg-white">
@@ -494,7 +396,7 @@ export function Portfolio() {
                 <div className="flex items-center gap-1.5">
                   {filtered.map((p, i) => (
                     <button
-                      key={p.name}
+                      key={p.slug}
                       type="button"
                       onClick={() => setActiveIndex(i)}
                       aria-label={`Select ${p.name}`}
