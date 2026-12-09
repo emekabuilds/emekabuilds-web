@@ -20,7 +20,7 @@ const automationCaseStudies = PROJECTS.filter(
 
 const webTourProjects = PROJECTS.filter(
   (p) => p.category !== "AI & Automation" && Boolean(p.liveUrl)
-);
+).sort((a, b) => Number(Boolean(a.embedBlocked)) - Number(Boolean(b.embedBlocked)));
 
 export function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -189,16 +189,17 @@ export function Portfolio() {
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[12px] font-semibold tracking-[0.08em] text-[#6F6F6F]">
+                    <div className="flex flex-wrap items-center gap-2 text-[12px] leading-none">
+                      <span className="font-semibold tracking-[0.06em] text-[#6F6F6F]">
                         {String(safeIndex + 1).padStart(2, "0")} /{" "}
                         {String(webTourProjects.length).padStart(2, "0")}
                       </span>
-                      <span className="text-black/20">·</span>
-                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0284C7] border border-black/[0.06]">
+                      <span className="text-black/25">·</span>
+                      <span className="font-semibold uppercase tracking-[0.06em] text-[#0284C7]">
                         {activeProject.engagementType}
                       </span>
-                      <span className="text-[12px] font-medium text-[#202020]">
+                      <span className="text-black/25">·</span>
+                      <span className="font-medium text-[#202020]">
                         {activeProject.status}
                       </span>
                     </div>
@@ -343,19 +344,63 @@ export function Portfolio() {
                               transition={{ duration: 0.25 }}
                               className="relative h-full w-full overflow-hidden bg-white"
                             >
-                              <iframe
-                                src={activeProject.liveUrl}
-                                title={`${activeProject.name} mobile preview`}
-                                className="absolute top-0 left-1/2 border-0 bg-white"
-                                style={{
-                                  width: "390px",
-                                  height: "136%",
-                                  transform: "translateX(-50%) scale(0.736)",
-                                  transformOrigin: "top center",
-                                }}
-                                loading="lazy"
-                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                              />
+                              {activeProject.embedBlocked ? (
+                                <div className="flex h-full flex-col justify-between bg-[#FAFAFA] p-5 text-left">
+                                  <div>
+                                    <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#EA580C]">
+                                      {activeProject.engagementType} · {activeProject.status}
+                                    </span>
+                                    <h5 className="mt-2.5 text-[20px] font-semibold tracking-tight text-[#121212]">
+                                      {activeProject.name}
+                                    </h5>
+                                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#6F6F6F]">
+                                      {activeProject.summary}
+                                    </p>
+
+                                    <div className="mt-4 space-y-2">
+                                      {activeProject.howItWorks.map((step) => (
+                                        <div
+                                          key={step.step}
+                                          className="flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white px-3 py-2.5"
+                                        >
+                                          <span className="text-[10px] font-semibold text-[#0284C7]">
+                                            {step.step}
+                                          </span>
+                                          <span className="text-[12px] font-medium text-[#121212]">
+                                            {step.title}
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  {activeProject.liveUrl && (
+                                    <a
+                                      href={activeProject.liveUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#202020] py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black"
+                                    >
+                                      Open {activeProject.name}
+                                      <ArrowUpRight className="h-3.5 w-3.5" />
+                                    </a>
+                                  )}
+                                </div>
+                              ) : (
+                                <iframe
+                                  src={activeProject.liveUrl}
+                                  title={`${activeProject.name} mobile preview`}
+                                  className="absolute top-0 left-1/2 border-0 bg-white"
+                                  style={{
+                                    width: "390px",
+                                    height: "136%",
+                                    transform: "translateX(-50%) scale(0.736)",
+                                    transformOrigin: "top center",
+                                  }}
+                                  loading="lazy"
+                                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                                />
+                              )}
                             </motion.div>
                           </AnimatePresence>
                         </div>
