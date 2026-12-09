@@ -4,10 +4,10 @@ export type ProjectCategory =
   | "Web Platforms";
 
 export type EngagementType =
-  | "Client Work"
+  | "Client Project"
   | "Proprietary Product"
-  | "Automation Demonstration"
-  | "Personal Tool";
+  | "In-House Automation"
+  | "Browser Automation";
 
 export interface CaseStudyProject {
   slug: string;
@@ -38,8 +38,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "ai-social-media-publishing-automation",
     name: "AI-Powered Social Media Publishing Automation",
     category: "AI & Automation",
-    engagementType: "Automation Demonstration",
-    status: "Built & Demonstrated",
+    engagementType: "In-House Automation",
+    status: "Active",
     summary:
       "Automated daily publishing workflow that handles topic discovery, AI-generated post copy, and scheduled publishing to LinkedIn and X at 9:00 AM.",
     problem:
@@ -83,7 +83,7 @@ export const PROJECTS: CaseStudyProject[] = [
     name: "Sermon AI",
     category: "AI Product",
     engagementType: "Proprietary Product",
-    status: "In Active Development",
+    status: "In Development",
     summary:
       "An AI-powered sermon intelligence platform that allows people to ask questions about church messages and discover answers grounded in actual sermons, with references to relevant video timestamps.",
     problem:
@@ -127,8 +127,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "tiktok-repost-management-automation",
     name: "TikTok Repost Management Automation",
     category: "AI & Automation",
-    engagementType: "Automation Demonstration",
-    status: "Built & Demonstrated",
+    engagementType: "Browser Automation",
+    status: "Working Build",
     summary:
       "Automated browser workflow built to manage, audit, and clean up TikTok reposts systematically without tedious manual clicking.",
     problem:
@@ -171,8 +171,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "5-senses-cuisine",
     name: "5 Senses Cuisine",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Corporate catering ordering platform with automated Square payment webhooks, delivery coordination, and structured email workflows.",
     problem:
@@ -216,8 +216,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "rm-events",
     name: "RM Events",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Event showcase and booking platform designed for clear visual presentation and responsive mobile browsing.",
     problem:
@@ -261,8 +261,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "jmb-tickets",
     name: "JMB Tickets",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Full-stack event ticketing system featuring cryptographic QR ticket signing, gate scanner verification, and Paystack checkout.",
     problem:
@@ -306,8 +306,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "finesse-touch",
     name: "Finesse Touch",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Service booking and payment platform with Square webhook verification and an admin search dashboard.",
     problem:
@@ -351,8 +351,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "vericalis",
     name: "Vericalis",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Modern corporate web platform engineered for executive brand clarity, fast page loads, and inbound lead capture.",
     problem:
@@ -394,8 +394,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "techify-network",
     name: "Techify Network",
     category: "Web Platforms",
-    engagementType: "Client Work",
-    status: "Live in Production",
+    engagementType: "Client Project",
+    status: "Live",
     summary:
       "Technology brand website with structured service positioning, interactive device previews, and a custom enquiry API.",
     problem:
@@ -437,8 +437,8 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "sportyextension",
     name: "SportyExtension",
     category: "AI & Automation",
-    engagementType: "Personal Tool",
-    status: "Built & Deployed",
+    engagementType: "Browser Automation",
+    status: "Live",
     summary:
       "Browser workflow automation extension paired with an encrypted Vercel Blob status relay and over-the-air script updates.",
     problem:
