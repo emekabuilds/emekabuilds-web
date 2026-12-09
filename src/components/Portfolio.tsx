@@ -71,17 +71,8 @@ export function Portfolio() {
             </p>
           </motion.div>
 
-          <div className="mt-12 flex items-center justify-between">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
-              AI Automation &amp; Browser Systems · Detailed Case Studies
-            </p>
-            <span className="text-[11.5px] font-medium text-[#6F6F6F] md:hidden">
-              Swipe left / right →
-            </span>
-          </div>
-
-          {/* Mobile: Horizontal Left-to-Right Snap Carousel | Desktop: 3-Column Grid */}
-          <div className="mt-4 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+          {/* Mobile: Horizontal Left-to-Right Snap Carousel (Zero Scrollbar) | Desktop: 3-Column Grid */}
+          <div className="no-scrollbar mt-12 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
             {automationCaseStudies.map((item) => (
               <article
                 key={item.slug}
@@ -136,7 +127,7 @@ export function Portfolio() {
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
                 Web Platforms &amp; AI Products · Interactive Mobile Tour
               </p>
               <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#121212] sm:text-[30px]">
@@ -152,10 +143,10 @@ export function Portfolio() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Web Platform Selector List */}
-            <div className="lg:col-span-6">
-              <div className="space-y-2.5">
+          <div className="mt-10 flex flex-col gap-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left / Top on Mobile: Vertical Stack of Web Platform Cards */}
+            <div className="w-full lg:col-span-6">
+              <div className="flex flex-col gap-2.5">
                 {webTourProjects.map((project, idx) => {
                   const isActive = idx === safeIndex;
                   return (

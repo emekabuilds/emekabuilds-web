@@ -41,7 +41,7 @@ export function Services() {
         >
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             <div className="p-8 md:p-11 lg:col-span-7">
-              <span className="rounded-full bg-white/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+              <span className="rounded-full bg-[#38BDF8]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7DD3FC]">
                 01 · AI Automation
               </span>
               <h3 className="mt-5 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[32px]">
@@ -87,7 +87,7 @@ export function Services() {
             <div>
               <SoftwareVectorVisual />
               <div className="px-8 pb-6 pt-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0284C7]">
                   02 · Software Engineering
                 </p>
                 <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-[#121212]">
@@ -121,7 +121,7 @@ export function Services() {
             <div>
               <AiProductsVectorVisual />
               <div className="px-8 pb-6 pt-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#EA580C]">
                   03 · AI Products
                 </p>
                 <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-[#121212]">

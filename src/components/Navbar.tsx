@@ -68,7 +68,7 @@ export function Navbar() {
                   width="7"
                   height="7"
                   rx="2"
-                  fill="#9dcad1"
+                  fill="#0EA5E9"
                   animate={{ scale: [0.85, 1.05, 0.85], rx: [3.5, 2, 3.5] }}
                   transition={{
                     duration: 2.8,
@@ -84,7 +84,7 @@ export function Navbar() {
                   width="7"
                   height="7"
                   rx="2"
-                  fill="#dfb59d"
+                  fill="#F97316"
                   animate={{ scale: [0.85, 1.05, 0.85], rx: [3.5, 2, 3.5] }}
                   transition={{
                     duration: 2.8,

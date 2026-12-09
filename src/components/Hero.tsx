@@ -22,8 +22,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background: `
-            radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.72) 0%, rgba(218, 246, 247, 0.34) 55%, rgba(255, 255, 255, 0) 100%),
-            radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.78) 0%, rgba(236, 205, 186, 0.4) 52%, rgba(255, 255, 255, 0) 100%)
+            radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+            radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
           `,
         }}
       />
@@ -48,7 +48,7 @@ export function Hero() {
             <span className="block text-[38px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[56px]">
               Intelligent Automation.
             </span>
-            <span className="mt-1.5 block text-[26px] font-normal leading-[1.2] tracking-[-0.015em] text-[#202020] sm:text-[42px]">
+            <span className="mt-1.5 block bg-gradient-to-r from-[#121212] via-[#0284C7] to-[#EA580C] bg-clip-text text-[26px] font-medium leading-[1.2] tracking-[-0.015em] text-transparent sm:text-[42px]">
               Powerful Software. Real Impact.
             </span>
           </motion.h1>
@@ -85,11 +85,11 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto mt-14 max-w-[920px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <div className="animate-marquee flex items-center gap-3.5 py-2">
+          <div className="animate-marquee flex items-center gap-3 py-2">
             {[...marqueeItems, ...marqueeItems].map((item, i) => (
               <span
                 key={`${item}-${i}`}
-                className="shrink-0 rounded-full bg-white/80 px-4 py-2 text-[13px] font-medium text-[#202020] shadow-framer backdrop-blur-sm"
+                className="shrink-0 rounded-full border border-black/[0.08] bg-white/80 px-4 py-1.5 text-[13px] font-medium text-[#202020] backdrop-blur-sm"
               >
                 {item}
               </span>

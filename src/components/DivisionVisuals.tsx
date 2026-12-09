@@ -36,19 +36,19 @@ export function AutomationVectorVisual() {
 
         {/* Animated Pulses */}
         <motion.circle
-          r="3.5"
-          fill="#9dcad1"
+          r="4"
+          fill="#38BDF8"
           animate={{ cx: [66, 144], opacity: [0, 1, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           cy="110"
         />
         <motion.circle
-          r="3.5"
-          fill="#dfb59d"
+          r="4"
+          fill="#FB923C"
           animate={{ cx: [216, 278], opacity: [0, 1, 0] }}
           transition={{
-            duration: 2.2,
-            delay: 0.9,
+            duration: 2,
+            delay: 0.85,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -62,10 +62,10 @@ export function AutomationVectorVisual() {
           width="48"
           height="48"
           rx="14"
-          fill="rgba(255,255,255,0.06)"
-          stroke="rgba(255,255,255,0.16)"
+          fill="rgba(56,189,248,0.12)"
+          stroke="rgba(56,189,248,0.4)"
         />
-        <circle cx="42" cy="110" r="6" fill="#9dcad1" />
+        <circle cx="42" cy="110" r="6" fill="#38BDF8" />
 
         {/* Central AI Core Node */}
         <motion.g
@@ -78,12 +78,12 @@ export function AutomationVectorVisual() {
             width="72"
             height="72"
             rx="20"
-            fill="rgba(255,255,255,0.09)"
-            stroke="rgba(255,255,255,0.28)"
+            fill="rgba(255,255,255,0.1)"
+            stroke="rgba(255,255,255,0.32)"
           />
           <rect x="166" y="96" width="12" height="12" rx="3" fill="#ffffff" />
-          <rect x="182" y="96" width="12" height="12" rx="3" fill="#9dcad1" />
-          <rect x="166" y="112" width="12" height="12" rx="3" fill="#dfb59d" />
+          <rect x="182" y="96" width="12" height="12" rx="3" fill="#38BDF8" />
+          <rect x="166" y="112" width="12" height="12" rx="3" fill="#FB923C" />
           <rect x="182" y="112" width="12" height="12" rx="3" fill="#ffffff" />
         </motion.g>
 
@@ -94,10 +94,10 @@ export function AutomationVectorVisual() {
           width="64"
           height="40"
           rx="12"
-          fill="rgba(255,255,255,0.05)"
-          stroke="rgba(255,255,255,0.15)"
+          fill="rgba(255,255,255,0.06)"
+          stroke="rgba(255,255,255,0.18)"
         />
-        <rect x="292" y="55" width="36" height="6" rx="3" fill="rgba(255,255,255,0.45)" />
+        <rect x="292" y="55" width="36" height="6" rx="3" fill="rgba(255,255,255,0.55)" />
 
         <rect
           x="278"
@@ -105,10 +105,10 @@ export function AutomationVectorVisual() {
           width="64"
           height="40"
           rx="12"
-          fill="rgba(157,202,209,0.14)"
-          stroke="rgba(157,202,209,0.45)"
+          fill="rgba(56,189,248,0.16)"
+          stroke="rgba(56,189,248,0.55)"
         />
-        <rect x="292" y="107" width="36" height="6" rx="3" fill="#9dcad1" />
+        <rect x="292" y="107" width="36" height="6" rx="3" fill="#38BDF8" />
 
         <rect
           x="278"
@@ -116,10 +116,10 @@ export function AutomationVectorVisual() {
           width="64"
           height="40"
           rx="12"
-          fill="rgba(223,181,157,0.12)"
-          stroke="rgba(223,181,157,0.4)"
+          fill="rgba(251,146,60,0.16)"
+          stroke="rgba(251,146,60,0.55)"
         />
-        <rect x="292" y="159" width="36" height="6" rx="3" fill="#dfb59d" />
+        <rect x="292" y="159" width="36" height="6" rx="3" fill="#FB923C" />
       </svg>
     </div>
   );
@@ -169,15 +169,15 @@ export function SoftwareVectorVisual() {
             stroke="rgba(0,0,0,0.06)"
           />
           {/* Minimal UI Skeleton */}
-          <rect x="42" y="70" width="90" height="52" rx="10" fill="#18181b" />
-          <rect x="54" y="84" width="44" height="5" rx="2.5" fill="#9dcad1" />
-          <rect x="54" y="96" width="60" height="4" rx="2" fill="rgba(255,255,255,0.35)" />
-          <rect x="54" y="106" width="38" height="4" rx="2" fill="rgba(255,255,255,0.2)" />
+          <rect x="42" y="70" width="90" height="52" rx="10" fill="#0F172A" />
+          <rect x="54" y="84" width="44" height="5" rx="2.5" fill="#38BDF8" />
+          <rect x="54" y="96" width="60" height="4" rx="2" fill="rgba(255,255,255,0.42)" />
+          <rect x="54" y="106" width="38" height="4" rx="2" fill="rgba(255,255,255,0.25)" />
 
-          <rect x="144" y="70" width="134" height="22" rx="7" fill="rgba(0,0,0,0.04)" />
-          <rect x="154" y="78" width="64" height="5" rx="2.5" fill="#202020" fillOpacity="0.65" />
-          <rect x="144" y="100" width="62" height="22" rx="7" fill="rgba(157,202,209,0.28)" />
-          <rect x="216" y="100" width="62" height="22" rx="7" fill="rgba(223,181,157,0.32)" />
+          <rect x="144" y="70" width="134" height="22" rx="7" fill="rgba(15,23,42,0.05)" />
+          <rect x="154" y="78" width="64" height="5" rx="2.5" fill="#0F172A" fillOpacity="0.7" />
+          <rect x="144" y="100" width="62" height="22" rx="7" fill="rgba(14,165,233,0.18)" />
+          <rect x="216" y="100" width="62" height="22" rx="7" fill="rgba(249,115,22,0.2)" />
         </motion.g>
       </svg>
     </div>
@@ -203,7 +203,7 @@ export function AiProductsVectorVisual() {
             width="9"
             height={h}
             rx="4.5"
-            fill={i === 5 ? "#121212" : i % 2 === 0 ? "#9dcad1" : "#dfb59d"}
+            fill={i === 5 ? "#0F172A" : i % 2 === 0 ? "#0EA5E9" : "#F97316"}
             animate={{ scaleY: [1, 0.65, 1] }}
             transition={{
               duration: 2.2,
