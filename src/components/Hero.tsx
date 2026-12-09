@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
-const marqueeItems = [
+const rotatingCapabilities = [
   "AI Workflows",
   "AI Agents",
   "Support Automation",
@@ -15,8 +16,17 @@ const marqueeItems = [
 ];
 
 export function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % rotatingCapabilities.length);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section className="relative overflow-x-clip bg-white pb-16 pt-[156px] md:pb-24 md:pt-[188px]">
+    <section className="relative overflow-x-clip bg-white pb-20 pt-[156px] md:pb-28 md:pt-[188px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -82,18 +92,24 @@ export function Hero() {
               Explore Our Work
             </Link>
           </motion.div>
-        </div>
 
-        <div className="relative mx-auto mt-14 max-w-[920px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <div className="animate-marquee flex items-center gap-3 py-2">
-            {[...marqueeItems, ...marqueeItems].map((item, i) => (
-              <span
-                key={`${item}-${i}`}
-                className="shrink-0 rounded-full border border-black/[0.08] bg-white/80 px-4 py-1.5 text-[13px] font-medium text-[#202020] backdrop-blur-sm"
-              >
-                {item}
-              </span>
-            ))}
+          {/* Animated Rotating Capability Text */}
+          <div className="mt-12 flex items-center justify-center gap-2 text-[14.5px] sm:text-[15.5px]">
+            <span className="font-normal text-[#6F6F6F]">Specialized in</span>
+            <span className="relative inline-flex h-[26px] min-w-[175px] items-center justify-start overflow-hidden text-left">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={rotatingCapabilities[index]}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-semibold tracking-[-0.01em] text-[#121212]"
+                >
+                  {rotatingCapabilities[index]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </div>
         </div>
       </div>
