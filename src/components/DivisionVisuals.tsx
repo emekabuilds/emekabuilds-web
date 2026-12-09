@@ -4,57 +4,60 @@ import { motion } from "framer-motion";
 
 export function AutomationVectorVisual() {
   return (
-    <div className="relative flex w-full items-center justify-center px-4 pb-8 pt-2 lg:h-full lg:min-h-[220px] lg:p-6">
+    <div className="w-full px-5 pb-8 pt-2 lg:p-8">
       <svg
+        width="360"
+        height="220"
         viewBox="0 0 360 220"
         preserveAspectRatio="xMidYMid meet"
         fill="none"
-        className="h-auto w-full max-w-[340px]"
+        className="mx-auto block h-auto w-full max-w-[340px]"
         aria-hidden="true"
       >
         {/* Connecting Paths */}
         <path
+          id="auto-path-in"
           d="M66 110 H144"
-          stroke="rgba(255,255,255,0.18)"
+          stroke="rgba(255,255,255,0.2)"
           strokeWidth="1.5"
           strokeDasharray="4 4"
         />
         <path
+          id="auto-path-top"
           d="M216 110 C246 110 246 58 278 58"
-          stroke="rgba(255,255,255,0.18)"
+          stroke="rgba(255,255,255,0.2)"
           strokeWidth="1.5"
         />
         <path
+          id="auto-path-mid"
           d="M216 110 H278"
-          stroke="rgba(255,255,255,0.22)"
+          stroke="rgba(255,255,255,0.25)"
           strokeWidth="1.5"
         />
         <path
+          id="auto-path-bot"
           d="M216 110 C246 110 246 162 278 162"
-          stroke="rgba(255,255,255,0.18)"
+          stroke="rgba(255,255,255,0.2)"
           strokeWidth="1.5"
         />
 
-        {/* Animated Pulses */}
-        <motion.circle
-          r="4"
-          fill="#38BDF8"
-          animate={{ cx: [66, 144], opacity: [0, 1, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          cy="110"
-        />
-        <motion.circle
-          r="4"
-          fill="#FB923C"
-          animate={{ cx: [216, 278], opacity: [0, 1, 0] }}
-          transition={{
-            duration: 2,
-            delay: 0.85,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          cy="110"
-        />
+        {/* Native SVG Animated Pulses (100% Reliable on Mobile & Desktop) */}
+        <circle r="4" fill="#38BDF8">
+          <animateMotion dur="1.8s" repeatCount="indefinite" path="M66 110 H144" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.5" fill="#7DD3FC">
+          <animateMotion dur="2s" begin="0.4s" repeatCount="indefinite" path="M216 110 C246 110 246 58 278 58" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="2s" begin="0.4s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4" fill="#38BDF8">
+          <animateMotion dur="1.8s" begin="0.7s" repeatCount="indefinite" path="M216 110 H278" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.7s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.5" fill="#FB923C">
+          <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M216 110 C246 110 246 162 278 162" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="2s" begin="1s" repeatCount="indefinite" />
+        </circle>
 
         {/* Input Node */}
         <rect
@@ -64,15 +67,21 @@ export function AutomationVectorVisual() {
           height="48"
           rx="14"
           fill="rgba(56,189,248,0.12)"
-          stroke="rgba(56,189,248,0.4)"
+          stroke="rgba(56,189,248,0.45)"
         />
-        <circle cx="42" cy="110" r="6" fill="#38BDF8" />
+        <circle cx="42" cy="110" r="6" fill="#38BDF8">
+          <animate attributeName="r" values="5;7;5" dur="2.2s" repeatCount="indefinite" />
+        </circle>
 
         {/* Central AI Core Node */}
-        <motion.g
-          animate={{ y: [-3, 3, -3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <g>
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0 -3; 0 3; 0 -3"
+            dur="3.6s"
+            repeatCount="indefinite"
+          />
           <rect
             x="144"
             y="74"
@@ -80,13 +89,13 @@ export function AutomationVectorVisual() {
             height="72"
             rx="20"
             fill="rgba(255,255,255,0.1)"
-            stroke="rgba(255,255,255,0.32)"
+            stroke="rgba(255,255,255,0.34)"
           />
           <rect x="166" y="96" width="12" height="12" rx="3" fill="#ffffff" />
           <rect x="182" y="96" width="12" height="12" rx="3" fill="#38BDF8" />
           <rect x="166" y="112" width="12" height="12" rx="3" fill="#FB923C" />
           <rect x="182" y="112" width="12" height="12" rx="3" fill="#ffffff" />
-        </motion.g>
+        </g>
 
         {/* Output Nodes */}
         <rect
@@ -96,9 +105,9 @@ export function AutomationVectorVisual() {
           height="40"
           rx="12"
           fill="rgba(255,255,255,0.06)"
-          stroke="rgba(255,255,255,0.18)"
+          stroke="rgba(255,255,255,0.2)"
         />
-        <rect x="292" y="55" width="36" height="6" rx="3" fill="rgba(255,255,255,0.55)" />
+        <rect x="292" y="55" width="36" height="6" rx="3" fill="rgba(255,255,255,0.6)" />
 
         <rect
           x="278"
