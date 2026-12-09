@@ -93,17 +93,17 @@ export function Hero() {
             </Link>
           </motion.div>
 
-          {/* Animated Rotating Capability Text */}
-          <div className="mt-12 flex items-center justify-center gap-2 text-[14.5px] sm:text-[15.5px]">
+          {/* Dead-Center Animated Rotating Capability Text */}
+          <div className="mt-12 flex flex-col items-center justify-center gap-1 text-center text-[14.5px] sm:flex-row sm:gap-1.5 sm:text-[15.5px]">
             <span className="font-normal text-[#6F6F6F]">Specialized in</span>
-            <span className="relative inline-flex h-[26px] min-w-[175px] items-center justify-start overflow-hidden text-left">
+            <span className="relative inline-flex h-[26px] items-center justify-center overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={rotatingCapabilities[index]}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="font-semibold tracking-[-0.01em] text-[#121212]"
                 >
                   {rotatingCapabilities[index]}
