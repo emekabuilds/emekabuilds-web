@@ -61,11 +61,11 @@ export default function WorkPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="no-scrollbar mt-12 -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
             {PROJECTS.map((cs) => (
               <article
                 key={cs.slug}
-                className="card-light flex flex-col justify-between rounded-[26px] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8"
+                className="flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-black/[0.08] bg-white p-7 transition-transform duration-300 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
