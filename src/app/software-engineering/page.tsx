@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Software Engineering",
   description:
-    "Custom business websites, full-stack web applications, SaaS platforms, e-commerce systems, admin dashboards, APIs, and MVP development by Emeka Builds.",
+    "Custom business websites, full-stack web applications, SaaS platforms, e-commerce systems, admin dashboards, APIs, and MVP development by EmekaBuilds.",
   alternates: { canonical: "/software-engineering" },
 };
 

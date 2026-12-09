@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "AI Products",
   description:
-    "Proprietary AI-powered products developed and owned by Emeka Builds, starting with Sermon AI.",
+    "Proprietary AI-powered products developed and owned by EmekaBuilds, starting with Sermon AI.",
   alternates: { canonical: "/ai-products" },
 };
 
@@ -66,7 +66,7 @@ export default function AiProductsPage() {
               </span>
             </h1>
             <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              Alongside client engineering, Emeka Builds develops and owns
+              Alongside client engineering, EmekaBuilds develops and owns
               focused AI-powered software products—starting with Sermon AI.
             </p>
           </div>

@@ -122,7 +122,7 @@ export function ContactForm() {
         </h2>
         <p className="mt-2.5 text-[15px] leading-[1.6] text-[#6F6F6F]">
           {emailDelivered
-            ? "Your project details have been delivered to Emeka Builds. We will review your message and follow up via your preferred contact method."
+            ? "Your project details have been delivered to EmekaBuilds. We will review your message and follow up via your preferred contact method."
             : "Your enquiry has been recorded. For the fastest direct reply, you can also send a pre-filled copy straight from your email app below."}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

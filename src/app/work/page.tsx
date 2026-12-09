@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Work & Case Studies",
   description:
-    "Explore AI automation pipelines, proprietary AI products, and full-stack web platforms built by Emeka Builds.",
+    "Explore AI automation pipelines, proprietary AI products, and full-stack web platforms built by EmekaBuilds.",
   alternates: { canonical: "/work" },
 };
 

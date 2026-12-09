@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Discuss your AI automation project, custom software build, or AI product enquiry with Emeka Builds.",
+    "Discuss your AI automation project, custom software build, or AI product enquiry with EmekaBuilds.",
   alternates: { canonical: "/contact" },
 };
 

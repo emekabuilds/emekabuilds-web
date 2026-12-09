@@ -122,22 +122,13 @@ export function Portfolio() {
       {/* PART 2: Live Web Platforms & AI Products — Crisp Pure White Band */}
       <div className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
-                Web Platforms &amp; AI Products · Interactive Mobile Tour
-              </p>
-              <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#121212] sm:text-[30px]">
-                Tour live builds right inside the frame.
-              </h3>
-            </div>
-            <Link
-              href="/work"
-              className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#121212] hover:underline"
-            >
-              View all {PROJECTS.length} case studies
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
+              Web Platforms &amp; AI Products · Interactive Mobile Tour
+            </p>
+            <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#121212] sm:text-[30px]">
+              Tour live builds right inside the frame.
+            </h3>
           </div>
 
           {/* Horizontal Scrollable Project Selector Cards (Zero Scrollbar, Zero Shadow) */}
@@ -355,6 +346,16 @@ export function Portfolio() {
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
+            </div>
+
+            <div className="mt-8">
+              <Link
+                href="/work"
+                className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
+              >
+                View all {PROJECTS.length} case studies
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </div>
         </div>

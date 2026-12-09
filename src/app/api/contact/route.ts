@@ -69,7 +69,7 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Emeka Builds Website <onboarding@resend.dev>",
+          from: "EmekaBuilds Website <onboarding@resend.dev>",
           to: [toEmail],
           reply_to: email,
           subject: `New Project Enquiry: ${service} — ${name}`,

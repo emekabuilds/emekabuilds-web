@@ -89,7 +89,7 @@ export const PROJECTS: CaseStudyProject[] = [
     problem:
       "Churches publish hundreds of hours of sermons on YouTube, making it difficult for members and listeners to search for specific teachings, scriptures, or exact video moments.",
     solution:
-      "Developed Sermon AI—Emeka Builds’ first proprietary AI product—to index sermon transcripts and power natural-language search grounded directly in real messages.",
+      "Developed Sermon AI—EmekaBuilds’ first proprietary AI product—to index sermon transcripts and power natural-language search grounded directly in real messages.",
     howItWorks: [
       {
         step: "01",

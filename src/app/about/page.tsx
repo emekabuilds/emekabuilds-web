@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Emeka Builds—a founder-led AI Automation & Software Studio serving Nigeria and international clients.",
+    "Learn about EmekaBuilds—a founder-led AI Automation & Software Studio serving Nigeria and international clients.",
   alternates: { canonical: "/about" },
 };
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="max-w-[740px]">
             <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-              About Emeka Builds
+              About EmekaBuilds
             </span>
             <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
               <span className="block font-semibold">
@@ -86,7 +86,7 @@ export default function AboutPage() {
                     Emeka
                   </h2>
                   <p className="mt-0.5 text-[13.5px] font-medium text-[#6F6F6F]">
-                    Founder &amp; Principal Engineer · Emeka Builds
+                    Founder &amp; Principal Engineer · EmekaBuilds
                   </p>
                   <p className="mt-2 text-[13px] text-[#6F6F6F]">
                     Serving clients in Nigeria (WAT) and internationally
@@ -95,7 +95,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right: Founder Introduction, Why Emeka Builds Exists, Engineering Philosophy & Long-Term Vision */}
+            {/* Right: Founder Introduction, Why EmekaBuilds Exists, Engineering Philosophy & Long-Term Vision */}
             <div className="space-y-8 lg:col-span-7">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
@@ -106,7 +106,7 @@ export default function AboutPage() {
                   Engineering digital products.
                 </h2>
                 <p className="mt-4 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
-                  Emeka Builds is a founder-led AI Automation &amp; Software
+                  EmekaBuilds is a founder-led AI Automation &amp; Software
                   Studio serving businesses in Nigeria and internationally. Every
                   project is approached with direct technical ownership—from
                   understanding the operational bottleneck to shipping a clean,
@@ -116,13 +116,13 @@ export default function AboutPage() {
 
               <div className="border-t border-black/[0.06] pt-6">
                 <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#121212]">
-                  Why Emeka Builds exists
+                  Why EmekaBuilds exists
                 </h3>
                 <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
                   Too many capable businesses lose hours every week to repetitive
                   manual workflows—copying enquiries between tools, answering the
                   same routine questions, or working around disconnected websites
-                  and spreadsheets. Emeka Builds exists to replace that friction
+                  and spreadsheets. EmekaBuilds exists to replace that friction
                   with practical AI automation and custom software.
                 </p>
               </div>

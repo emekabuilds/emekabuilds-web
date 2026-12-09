@@ -43,7 +43,7 @@ export function WhyEmekaBuilds() {
             className="lg:col-span-5"
           >
             <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-              Why Emeka Builds
+              Why EmekaBuilds
             </span>
             <h2 className="mt-4 text-[28px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[36px]">
               <span className="block font-semibold">

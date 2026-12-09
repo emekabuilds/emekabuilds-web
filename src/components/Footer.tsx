@@ -119,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-6 text-[12.5px] text-[#6F6F6F] sm:flex-row sm:items-center">
-          <p>© 2026 Emeka Builds. All rights reserved.</p>
+          <p>© 2026 EmekaBuilds. All rights reserved.</p>
           <p>emekabuilds3@gmail.com</p>
         </div>
       </div>

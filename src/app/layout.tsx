@@ -16,23 +16,23 @@ const SITE_URL = "https://emekabuilds-web.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Emeka Builds — AI Automation & Software Studio",
-    template: "%s | Emeka Builds",
+    default: "EmekaBuilds — AI Automation & Software Studio",
+    template: "%s | EmekaBuilds",
   },
   description:
-    "Building intelligent systems. Automating business operations. Engineering digital products. Emeka Builds is an AI Automation & Software Studio serving Nigeria and international clients.",
+    "Building intelligent systems. Automating business operations. Engineering digital products. EmekaBuilds is an AI Automation & Software Studio serving Nigeria and international clients.",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Emeka Builds",
-    title: "Emeka Builds — AI Automation & Software Studio",
+    siteName: "EmekaBuilds",
+    title: "EmekaBuilds — AI Automation & Software Studio",
     description:
-      "Emeka Builds helps businesses automate operations, build custom digital platforms, and turn practical AI ideas into powerful products.",
+      "EmekaBuilds helps businesses automate operations, build custom digital platforms, and turn practical AI ideas into powerful products.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Emeka Builds — AI Automation & Software Studio",
+    title: "EmekaBuilds — AI Automation & Software Studio",
     description:
       "Intelligent Automation. Powerful Software. Real Business Impact.",
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Emeka Builds",
+  name: "EmekaBuilds",
   url: SITE_URL,
   email: "emekabuilds3@gmail.com",
   description:
