@@ -41,8 +41,8 @@ export function Portfolio() {
 
   return (
     <section id="work" className="overflow-x-clip">
-      {/* PART 1: AI Automation & Browser Systems — Distinct Warm Stone Band */}
-      <div className="border-y border-black/[0.07] bg-[#F3F2EE] py-20 md:py-28">
+      {/* PART 1: AI Automation & Browser Systems — Bold Brand Orange Band */}
+      <div className="bg-[#EA580C] py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -51,18 +51,18 @@ export function Portfolio() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto max-w-[660px] text-center"
           >
-            <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212]">
+            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#EA580C]">
               Featured Projects
             </span>
-            <h2 className="mt-5 text-[28px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[36px]">
+            <h2 className="mt-5 text-[28px] leading-[1.15] tracking-[-0.02em] text-white sm:text-[36px]">
               <span className="block font-semibold">
                 AI Automation &amp; Browser Systems
               </span>
-              <span className="block font-normal text-[#202020]">
+              <span className="block font-normal text-white/90">
                 detailed case studies.
               </span>
             </h2>
-            <p className="mt-4 text-[16px] leading-[1.5] text-[#6F6F6F]">
+            <p className="mt-4 text-[16px] leading-[1.5] text-white/85">
               Workflow pipelines and browser automations engineered to remove
               repetitive manual operations.
             </p>
@@ -73,7 +73,7 @@ export function Portfolio() {
             {automationCaseStudies.map((item) => (
               <article
                 key={item.slug}
-                className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[24px] border border-black/[0.08] bg-white p-6 transition-transform duration-300 hover:-translate-y-1 md:w-auto md:max-w-none"
+                className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[24px] bg-white p-6 transition-transform duration-300 hover:-translate-y-1 md:w-auto md:max-w-none"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

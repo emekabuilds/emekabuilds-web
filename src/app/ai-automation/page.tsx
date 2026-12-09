@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AutomationWorkflowDemo } from "@/components/AutomationWorkflowDemo";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -150,15 +149,8 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* Practical Workflow Example */}
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <AutomationWorkflowDemo />
-        </div>
-      </section>
-
       {/* 8 Automation Capabilities */}
-      <section className="py-12 md:py-20">
+      <section className="py-16 md:py-24">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="max-w-[640px]">
             <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
