@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 const serviceOptions = [
   "AI Automation & Workflows",
@@ -10,6 +11,12 @@ const serviceOptions = [
   "Payment & Business System Integration",
   "Sermon AI / AI Product Enquiry",
 ];
+
+const SERVICE_PARAM_MAP: Record<string, string> = {
+  "ai-automation": serviceOptions[0],
+  software: serviceOptions[2],
+  "ai-products": serviceOptions[5],
+};
 
 const budgetOptions = [
   "Not sure yet",
@@ -22,6 +29,8 @@ const budgetOptions = [
 const contactMethods = ["Email", "Video Call (Google Meet / Zoom)", "WhatsApp"];
 
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const [startedAt] = useState(() => Date.now());
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -30,20 +39,49 @@ export function ContactForm() {
     description: "",
     budget: "",
     contactMethod: contactMethods[0],
+    website: "", // Hidden honeypot
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [emailDelivered, setEmailDelivered] = useState(true);
+  const [mailtoHref, setMailtoHref] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const param = searchParams.get("service");
+    if (param && SERVICE_PARAM_MAP[param]) {
+      setForm((prev) => ({ ...prev, service: SERVICE_PARAM_MAP[param] }));
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
     setErrorMsg("");
+
+    if (!form.name.trim() || !form.email.trim() || !form.description.trim()) {
+      setStatus("error");
+      setErrorMsg("Please fill in your name, email, and project description.");
+      return;
+    }
+
+    if (form.description.trim().length < 15) {
+      setStatus("error");
+      setErrorMsg("Please share a bit more detail about your project (at least 15 characters).");
+      return;
+    }
+
+    setStatus("submitting");
+
+    const subject = encodeURIComponent(`Project Enquiry: ${form.service} — ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || "N/A"}\nService: ${form.service}\nBudget: ${form.budget || "Not specified"}\nPreferred Contact: ${form.contactMethod}\n\nProject Description:\n${form.description}`
+    );
+    setMailtoHref(`mailto:emekabuilds3@gmail.com?subject=${subject}&body=${body}`);
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, startedAt }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -51,6 +89,7 @@ export function ContactForm() {
         setErrorMsg(data.error || "Something went wrong. Please try again.");
         return;
       }
+      setEmailDelivered(Boolean(data.delivered));
       setStatus("success");
       setForm({
         name: "",
@@ -60,6 +99,7 @@ export function ContactForm() {
         description: "",
         budget: "",
         contactMethod: contactMethods[0],
+        website: "",
       });
     } catch {
       setStatus("error");
@@ -75,22 +115,33 @@ export function ContactForm() {
         className="card-light rounded-[26px] p-8 sm:p-10"
       >
         <span className="inline-flex rounded-full bg-black/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#121212]">
-          Enquiry Received
+          Enquiry Submitted
         </span>
         <h2 className="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-[#121212]">
           Thank you for reaching out.
         </h2>
         <p className="mt-2.5 text-[15px] leading-[1.6] text-[#6F6F6F]">
-          Your project details have been submitted. We will review your message
-          and follow up via your preferred contact method.
+          {emailDelivered
+            ? "Your project details have been delivered to Emeka Builds. We will review your message and follow up via your preferred contact method."
+            : "Your enquiry has been recorded. For the fastest direct reply, you can also send a pre-filled copy straight from your email app below."}
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 inline-flex h-[40px] items-center rounded-[10px] bg-[#202020] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-black"
-        >
-          Send another enquiry
-        </button>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {!emailDelivered && mailtoHref && (
+            <a
+              href={mailtoHref}
+              className="inline-flex h-[44px] items-center rounded-[10px] bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+            >
+              Send Direct Email Copy
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="inline-flex h-[44px] items-center rounded-[10px] border border-black/15 bg-white px-5 text-[13.5px] font-medium text-[#121212] transition-colors hover:bg-black/[0.03]"
+          >
+            Send another enquiry
+          </button>
+        </div>
       </div>
     );
   }
@@ -101,6 +152,20 @@ export function ContactForm() {
       className="card-light space-y-5 rounded-[26px] p-7 sm:p-10"
       noValidate
     >
+      {/* Hidden Honeypot for Spam Bots */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
+        />
+      </div>
+
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label

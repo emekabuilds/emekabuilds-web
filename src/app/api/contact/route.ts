@@ -8,11 +8,26 @@ interface ContactPayload {
   description: string;
   budget?: string;
   contactMethod: string;
+  website?: string; // Honeypot field
+  startedAt?: number; // Bot-speed check
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Partial<ContactPayload>;
+
+    // Silent honeypot trap for automated spam bots
+    if (body.website && body.website.trim().length > 0) {
+      return NextResponse.json({ ok: true, delivered: true });
+    }
+
+    // Reject instant automated submissions (< 1.2s)
+    if (typeof body.startedAt === "number" && Date.now() - body.startedAt < 1200) {
+      return NextResponse.json(
+        { error: "Please take a moment to review your enquiry before submitting." },
+        { status: 429 }
+      );
+    }
 
     const name = body.name?.trim() ?? "";
     const email = body.email?.trim() ?? "";
@@ -25,6 +40,13 @@ export async function POST(request: Request) {
     if (!name || !email || !service || !description) {
       return NextResponse.json(
         { error: "Please fill in all required fields." },
+        { status: 400 }
+      );
+    }
+
+    if (description.length < 15) {
+      return NextResponse.json(
+        { error: "Please share a brief overview of your project (at least 15 characters)." },
         { status: 400 }
       );
     }
@@ -69,7 +91,7 @@ export async function POST(request: Request) {
         const errText = await resendRes.text();
         console.error("Resend delivery failed:", errText);
         return NextResponse.json(
-          { error: "Unable to send enquiry right now. Please email us directly." },
+          { error: "Unable to send enquiry right now. Please email emekabuilds3@gmail.com directly." },
           { status: 502 }
         );
       }
@@ -77,7 +99,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, delivered: true });
     }
 
-    // Structured server log when RESEND_API_KEY is not yet configured in environment
     console.info("[EmekaBuilds Contact Enquiry]", {
       name,
       email,

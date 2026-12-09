@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
@@ -48,7 +49,15 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <ContactForm />
+              <Suspense
+                fallback={
+                  <div className="card-light h-[480px] rounded-[26px] p-10 text-[14px] text-[#6F6F6F]">
+                    Loading enquiry form...
+                  </div>
+                }
+              >
+                <ContactForm />
+              </Suspense>
             </div>
 
             <aside className="space-y-6 lg:col-span-4">

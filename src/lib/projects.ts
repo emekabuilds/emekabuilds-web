@@ -3,10 +3,17 @@ export type ProjectCategory =
   | "AI Product"
   | "Web Platforms";
 
+export type EngagementType =
+  | "Client Work"
+  | "Proprietary Product"
+  | "Automation Demonstration"
+  | "Personal Tool";
+
 export interface CaseStudyProject {
   slug: string;
   name: string;
   category: ProjectCategory;
+  engagementType: EngagementType;
   status: string;
   summary: string;
   problem: string;
@@ -31,6 +38,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "ai-social-media-publishing-automation",
     name: "AI-Powered Social Media Publishing Automation",
     category: "AI & Automation",
+    engagementType: "Automation Demonstration",
     status: "Built & Demonstrated",
     summary:
       "End-to-end automated content pipeline that prepares, formats, and schedules social media posts across channels—reducing repetitive manual publishing work.",
@@ -74,6 +82,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "sermon-ai",
     name: "Sermon AI",
     category: "AI Product",
+    engagementType: "Proprietary Product",
     status: "In Active Development",
     summary:
       "An AI-powered sermon intelligence platform that allows people to ask questions about church messages and discover answers grounded in actual sermons, with references to relevant video timestamps.",
@@ -118,6 +127,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "tiktok-repost-management-automation",
     name: "TikTok Repost Management Automation",
     category: "AI & Automation",
+    engagementType: "Automation Demonstration",
     status: "Built & Demonstrated",
     summary:
       "Automated browser workflow built to manage, audit, and clean up TikTok reposts systematically without tedious manual clicking.",
@@ -161,6 +171,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "5-senses-cuisine",
     name: "5 Senses Cuisine",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Corporate catering ordering platform with automated Square payment webhooks, delivery coordination, and structured email workflows.",
@@ -205,6 +216,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "rm-events",
     name: "RM Events",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Event showcase and booking platform designed for clear visual presentation and responsive mobile browsing.",
@@ -249,6 +261,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "jmb-tickets",
     name: "JMB Tickets",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Full-stack event ticketing system featuring cryptographic QR ticket signing, gate scanner verification, and Paystack checkout.",
@@ -293,6 +306,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "finesse-touch",
     name: "Finesse Touch",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Service booking and payment platform with Square webhook verification and an admin search dashboard.",
@@ -337,6 +351,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "vericalis",
     name: "Vericalis",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Modern corporate web platform engineered for executive brand clarity, fast page loads, and inbound lead capture.",
@@ -379,6 +394,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "techify-network",
     name: "Techify Network",
     category: "Web Platforms",
+    engagementType: "Client Work",
     status: "Live in Production",
     summary:
       "Technology brand website with structured service positioning, interactive device previews, and a custom enquiry API.",
@@ -421,6 +437,7 @@ export const PROJECTS: CaseStudyProject[] = [
     slug: "sportyextension",
     name: "SportyExtension",
     category: "AI & Automation",
+    engagementType: "Personal Tool",
     status: "Built & Deployed",
     summary:
       "Browser workflow automation extension paired with an encrypted Vercel Blob status relay and over-the-air script updates.",

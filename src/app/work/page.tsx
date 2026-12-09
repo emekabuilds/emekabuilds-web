@@ -69,10 +69,16 @@ export default function WorkPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
-                      {cs.category}
-                    </span>
-                    <span className="text-[11.5px] font-medium text-[#202020]">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                        {cs.category}
+                      </span>
+                      <span className="text-black/20">·</span>
+                      <span className="rounded-full bg-black/[0.05] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#202020]">
+                        {cs.engagementType}
+                      </span>
+                    </div>
+                    <span className="text-[11.5px] font-medium text-[#6F6F6F]">
                       {cs.status}
                     </span>
                   </div>

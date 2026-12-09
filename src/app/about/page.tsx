@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -10,16 +12,16 @@ export const metadata: Metadata = {
 
 const principles = [
   {
-    title: "Clarity over hype",
-    body: "We speak in plain business and engineering terms. If an automation or software build is not the right solution for your problem, we will say so upfront.",
+    title: "Practical AI over hype",
+    body: "We focus on where AI and automation genuinely remove operational friction. If a simpler software solution works better than an AI model, we recommend the simpler path.",
   },
   {
-    title: "Built to be owned",
-    body: "We write clean, maintainable code and document how your workflows operate so you are never trapped in a black box.",
+    title: "Engineering you can own",
+    body: "Every workflow and application is built with clean, maintainable code and clear documentation so your business owns its systems without black-box lock-in.",
   },
   {
-    title: "Founder-led accountability",
-    body: "As a founder-led studio, every project receives direct technical attention from discovery through deployment—with plans to grow thoughtfully as client demand expands.",
+    title: "Direct founder accountability",
+    body: "As a founder-led studio, every engagement receives direct technical attention from discovery through launch—with a clear vision to grow a focused engineering team over time.",
   },
 ];
 
@@ -48,46 +50,103 @@ export default function AboutPage() {
                 A founder-led studio,
               </span>
               <span className="block font-normal text-[#202020]">
-                focused on intelligent systems and practical software.
+                building intelligent systems and practical software.
               </span>
             </h1>
           </div>
         </div>
       </section>
 
-      {/* Story & Vision */}
+      {/* Founder Profile & Story */}
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Left: Founder Portrait Frame & Verified Info */}
             <div className="lg:col-span-5">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
-                Our Story &amp; Direction
-              </p>
-              <h2 className="mt-3 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#121212]">
-                Building intelligent systems. Automating business operations.
-                Engineering digital products.
-              </h2>
+              <div className="card-light overflow-hidden rounded-[28px] p-5">
+                {/* Clean Portrait Placeholder Ready for Founder Photo */}
+                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[20px] border border-dashed border-black/15 bg-[#FAFAFA] p-8 text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#202020] text-[18px] font-semibold tracking-wider text-white">
+                    EB
+                  </div>
+                  <p className="mt-4 text-[13px] font-semibold text-[#121212]">
+                    Founder Portrait
+                  </p>
+                  <p className="mt-1 max-w-[220px] text-[12px] leading-relaxed text-[#6F6F6F]">
+                    Add your verified portrait image to{" "}
+                    <code className="rounded bg-black/[0.05] px-1.5 py-0.5 text-[11px]">
+                      public/founder.jpg
+                    </code>{" "}
+                    when ready.
+                  </p>
+                </div>
+
+                <div className="mt-5 px-1">
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#121212]">
+                    Emeka
+                  </h2>
+                  <p className="mt-0.5 text-[13.5px] font-medium text-[#6F6F6F]">
+                    Founder &amp; Principal Engineer · Emeka Builds
+                  </p>
+                  <p className="mt-2 text-[13px] text-[#6F6F6F]">
+                    Serving clients in Nigeria (WAT) and internationally
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-5 text-[16px] leading-[1.7] text-[#6F6F6F] lg:col-span-7">
-              <p>
-                Emeka Builds is an AI Automation &amp; Software Studio founded
-                with a straightforward conviction: modern businesses should not
-                waste valuable human time on repetitive manual workflows or
-                struggle with fragile digital tools.
-              </p>
-              <p>
-                Operating initially as a founder-led studio serving clients in
-                Nigeria and internationally, we work closely with business
-                owners, operators, and organizations to design practical AI
-                automations and custom full-stack software.
-              </p>
-              <p>
-                Alongside client work, we invest in developing our own
-                proprietary AI-powered products—starting with Sermon AI—as we
-                build toward a larger engineering team focused on dependable,
-                high-utility technology.
-              </p>
+            {/* Right: Purpose, Philosophy & Product Ambition */}
+            <div className="space-y-6 lg:col-span-7">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
+                  Why Emeka Builds Exists
+                </p>
+                <h2 className="mt-3 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#121212] sm:text-[32px]">
+                  Building intelligent systems. Automating business operations.
+                  Engineering digital products.
+                </h2>
+              </div>
+
+              <div className="space-y-5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
+                <p>
+                  Emeka Builds was started with a practical observation: too many
+                  capable businesses lose hours every week to repetitive manual
+                  processes—copying leads between tools, answering the same
+                  customer enquiries, or managing disconnected websites and
+                  spreadsheets.
+                </p>
+                <p>
+                  Rather than acting as a generic agency that promises
+                  everything, Emeka Builds focuses on three connected
+                  disciplines: <strong className="font-semibold text-[#121212]">AI Automation</strong> as our
+                  primary commercial focus, <strong className="font-semibold text-[#121212]">Software Engineering</strong> for
+                  reliable digital platforms, and <strong className="font-semibold text-[#121212]">AI Products</strong> developed
+                  and owned in-house.
+                </p>
+                <p>
+                  We operate today as a founder-led studio—giving every client
+                  direct technical clarity from initial discovery to production
+                  deployment—while building toward a dedicated engineering team
+                  and expanding our own product line, starting with{" "}
+                  <Link
+                    href="/ai-products"
+                    className="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Sermon AI
+                  </Link>
+                  .
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/contact?service=ai-automation"
+                  className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                >
+                  Discuss a Project Directly
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -110,7 +169,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand href="/contact?service=ai-automation" />
     </main>
   );
 }

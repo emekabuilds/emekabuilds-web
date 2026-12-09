@@ -134,7 +134,7 @@ export default function AiAutomationPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href="/contact?service=ai-automation"
                 className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
               >
                 Book an Automation Consultation
@@ -230,6 +230,7 @@ export default function AiAutomationPage() {
         heading="Ready to automate a bottleneck in your business?"
         subheading="Share the manual process slowing your team down. We will assess whether AI automation is the right fit and map out a practical implementation plan."
         ctaLabel="Discuss Your Automation"
+        href="/contact?service=ai-automation"
       />
     </main>
   );

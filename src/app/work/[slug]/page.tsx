@@ -69,6 +69,9 @@ export default async function CaseStudyPage({
               <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
                 {project.category}
               </span>
+              <span className="inline-flex h-[28px] items-center rounded-full bg-black/[0.06] px-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#202020]">
+                {project.engagementType}
+              </span>
               <span className="text-[12.5px] font-medium text-[#6F6F6F]">
                 {project.status}
               </span>
@@ -236,6 +239,13 @@ export default async function CaseStudyPage({
         heading="Want to build a similar system for your business?"
         subheading="Tell us about your workflow or software requirements and we will outline a clear, practical approach."
         ctaLabel="Discuss Your Project"
+        href={
+          project.category === "AI & Automation"
+            ? "/contact?service=ai-automation"
+            : project.category === "AI Product"
+              ? "/contact?service=ai-products"
+              : "/contact?service=software"
+        }
       />
     </main>
   );
