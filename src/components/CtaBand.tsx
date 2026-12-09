@@ -13,7 +13,7 @@ interface CtaBandProps {
 
 export function CtaBand({
   heading = "Have a process worth automating or an idea worth building?",
-  subheading = "Tell us what you are working on. We will review the problem, outline a practical technical approach, and recommend the right next step.",
+  subheading = "Share what you're working on and we'll map out the cleanest next step.",
   ctaLabel = "Let’s Talk",
   href = "/contact",
 }: CtaBandProps) {

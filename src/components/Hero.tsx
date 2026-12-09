@@ -4,20 +4,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 const marqueeItems = [
-  "AI Workflow Automation",
-  "AI Agents & Assistants",
-  "Customer Support Automation",
-  "Lead Qualification Pipelines",
-  "Custom Web Applications",
-  "SaaS & Admin Dashboards",
-  "Payment & API Integrations",
-  "Proprietary AI Products",
+  "AI Workflows",
+  "AI Agents",
+  "Support Automation",
+  "Lead Routing",
+  "Web Platforms",
+  "SaaS & APIs",
+  "Payment Integrations",
+  "AI Products",
 ];
 
 export function Hero() {
   return (
-    <section className="relative overflow-x-clip bg-white pb-20 pt-[164px] md:pb-28 md:pt-[196px]">
-      {/* Dual Painterly Ambient Mesh */}
+    <section className="relative overflow-x-clip bg-white pb-16 pt-[156px] md:pb-24 md:pt-[188px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -30,12 +29,11 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-[1160px] px-4 sm:px-6">
-        {/* Centered Editorial Positioning */}
-        <div className="mx-auto max-w-[820px] text-center">
+        <div className="mx-auto max-w-[780px] text-center">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.45 }}
             className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#6F6F6F]"
           >
             AI Automation &amp; Software Studio
@@ -47,57 +45,46 @@ export function Hero() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-black"
           >
-            <span className="block text-[38px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[56px] sm:leading-[1.08]">
+            <span className="block text-[38px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[56px]">
               Intelligent Automation.
             </span>
-            <span className="mt-1.5 block text-[26px] font-normal leading-[1.22] tracking-[-0.015em] text-[#202020] sm:text-[42px] sm:leading-[1.16]">
-              Powerful Software. Real Business Impact.
+            <span className="mt-1.5 block text-[26px] font-normal leading-[1.2] tracking-[-0.015em] text-[#202020] sm:text-[42px]">
+              Powerful Software. Real Impact.
             </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="mx-auto mt-6 max-w-[620px] text-[16px] leading-[1.55] tracking-[-0.15px] text-[#6F6F6F] md:text-[19px]"
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mt-5 max-w-[540px] text-[16px] leading-[1.5] text-[#6F6F6F] md:text-[18.5px]"
           >
-            Emeka Builds helps businesses automate operations, build custom
-            digital platforms and turn practical AI ideas into powerful
-            products.
+            We automate business operations, engineer custom software, and build
+            practical AI products.
           </motion.p>
 
-          {/* Primary & Secondary CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.24,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             <Link
               href="/contact?service=ai-automation"
-              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium tracking-[-0.14px] text-white shadow-framer transition-all hover:bg-black active:scale-[0.98]"
+              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-all hover:bg-black active:scale-[0.98]"
             >
               Discuss Your Project
             </Link>
             <Link
               href="/work"
-              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-white/80 px-6 text-[14px] font-medium tracking-[-0.14px] text-[#202020] shadow-framer backdrop-blur-sm transition-all hover:bg-white active:scale-[0.98]"
+              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer backdrop-blur-sm transition-all hover:bg-white active:scale-[0.98]"
             >
               Explore Our Work
             </Link>
           </motion.div>
         </div>
 
-        {/* Smooth Capabilities Marquee */}
-        <div className="relative mx-auto mt-14 max-w-[980px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div className="relative mx-auto mt-14 max-w-[920px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <div className="animate-marquee flex items-center gap-3.5 py-2">
             {[...marqueeItems, ...marqueeItems].map((item, i) => (
               <span
