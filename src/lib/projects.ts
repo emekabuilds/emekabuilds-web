@@ -112,7 +112,6 @@ export const PROJECTS: CaseStudyProject[] = [
     liveUrl: "https://sermon-ai-nu.vercel.app",
     displayUrl: "sermon-ai-nu.vercel.app",
     repoUrl: "https://github.com/emekabuilds/sermon-ai",
-    embedBlocked: true,
     featuredOnHome: true,
   },
   {
