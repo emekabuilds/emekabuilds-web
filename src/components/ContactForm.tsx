@@ -212,7 +212,7 @@ export function ContactForm() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
           />
         </div>
 
@@ -231,7 +231,7 @@ export function ContactForm() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="you@company.com"
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
           />
         </div>
       </div>
@@ -251,7 +251,7 @@ export function ContactForm() {
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
             placeholder="Optional"
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
           />
         </div>
 
@@ -268,7 +268,7 @@ export function ContactForm() {
             required
             value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
           >
             {serviceOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -294,7 +294,7 @@ export function ContactForm() {
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
           placeholder="Describe the workflow you want to automate, the software you want to build, and any tools you currently use."
-          className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
+          className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] placeholder:text-[#6F6F6F]/60 focus:border-[#202020] focus:outline-none"
         />
       </div>
 
@@ -311,7 +311,7 @@ export function ContactForm() {
             name="budget"
             value={form.budget}
             onChange={(e) => setForm({ ...form, budget: e.target.value })}
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
           >
             <option value="">Select a range (optional)</option>
             {budgetOptions.map((opt) => (
@@ -334,7 +334,7 @@ export function ContactForm() {
             name="contactMethod"
             value={form.contactMethod}
             onChange={(e) => setForm({ ...form, contactMethod: e.target.value })}
-            className="mt-2 w-full rounded-full border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 text-[14px] text-[#121212] focus:border-[#202020] focus:outline-none"
           >
             {contactMethods.map((opt) => (
               <option key={opt} value={opt}>
