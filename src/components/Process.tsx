@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const steps = [
@@ -40,6 +40,16 @@ const steps = [
 
 export function Process() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % steps.length);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [paused]);
+
   const current = steps[active];
   const progressPercent = (active / (steps.length - 1)) * 100;
 
@@ -62,22 +72,21 @@ export function Process() {
             </h2>
           </motion.div>
 
-          {/* Interactive Connected Progress Track */}
-          <div className="relative mt-14">
-            {/* Track Line (Desktop) */}
+          {/* Interactive Connected Progress Track (Visible & Animated on Mobile + Desktop) */}
+          <div className="relative mt-12 sm:mt-14">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[22px] right-[12%] left-[12%] hidden h-[2px] bg-white/10 sm:block"
+              className="pointer-events-none absolute top-[19px] right-[12.5%] left-[12.5%] h-[2px] bg-white/15 sm:top-[22px]"
             >
               <motion.div
                 className="h-full bg-gradient-to-r from-[#38BDF8] to-[#FB923C]"
                 animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
 
-            {/* 4 Step Nodes */}
-            <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {/* 4 Step Nodes in a Single Row Across Mobile & Desktop */}
+            <div className="relative grid grid-cols-4 gap-2 sm:gap-4">
               {steps.map((item, idx) => {
                 const isActive = idx === active;
                 const isCompleted = idx <= active;
@@ -85,11 +94,14 @@ export function Process() {
                   <button
                     key={item.step}
                     type="button"
-                    onClick={() => setActive(idx)}
+                    onClick={() => {
+                      setPaused(true);
+                      setActive(idx);
+                    }}
                     className="group flex flex-col items-center text-center focus-visible:outline-none"
                   >
                     <span
-                      className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full text-[12px] font-semibold transition-all duration-300 ${
+                      className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-[11px] font-semibold transition-all duration-300 sm:h-11 sm:w-11 sm:text-[12px] ${
                         isActive
                           ? "bg-white text-[#111111] scale-110 shadow-[0_0_24px_rgba(255,255,255,0.28)]"
                           : isCompleted
@@ -100,13 +112,13 @@ export function Process() {
                       {item.step}
                     </span>
                     <span
-                      className={`mt-3 text-[15px] font-semibold transition-colors ${
+                      className={`mt-2.5 text-[12.5px] font-semibold transition-colors sm:mt-3 sm:text-[15px] ${
                         isActive ? "text-white" : "text-white/60 group-hover:text-white/90"
                       }`}
                     >
                       {item.title}
                     </span>
-                    <span className="mt-0.5 text-[12px] text-white/40">
+                    <span className="mt-0.5 hidden text-[12px] text-white/40 sm:block">
                       {item.tagline}
                     </span>
                   </button>
@@ -123,14 +135,14 @@ export function Process() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="card-dark mt-10 rounded-[26px] p-7 sm:p-9"
+              className="card-dark mt-8 rounded-[24px] p-6 sm:mt-10 sm:rounded-[26px] sm:p-9"
             >
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
                 <div className="max-w-xl">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
                     Step {current.step} · {current.title}
                   </span>
-                  <p className="mt-2.5 text-[16px] leading-[1.6] text-white/90 sm:text-[17px]">
+                  <p className="mt-2.5 text-[15px] leading-[1.6] text-white/90 sm:text-[17px]">
                     {current.description}
                   </p>
                 </div>
