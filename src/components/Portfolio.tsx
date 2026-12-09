@@ -119,244 +119,297 @@ export function Portfolio() {
         </div>
       </div>
 
-      {/* PART 2: Live Web Platforms & AI Products — Crisp Pure White Band */}
+      {/* PART 2: Redesigned Editorial Studio Stage — Interactive Mobile Tour */}
       <div className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
-              Web Platforms &amp; AI Products · Interactive Mobile Tour
-            </p>
-            <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#121212] sm:text-[30px]">
-              Tour live builds right inside the frame.
+          {/* Centered Section Header */}
+          <div className="mx-auto max-w-[620px] text-center">
+            <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-[#F7F7F5] px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0284C7]">
+              Web Platforms &amp; AI Products
+            </span>
+            <h3 className="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#121212] sm:text-[36px]">
+              Tour live builds inside the frame.
             </h3>
           </div>
 
-          {/* Horizontal Scrollable Project Selector Cards (Zero Scrollbar, Zero Shadow) */}
-          <div className="no-scrollbar mt-10 -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+          {/* Sleek Single-Row Spring Pill Switcher */}
+          <div className="no-scrollbar mt-9 -mx-4 flex items-center justify-start gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:justify-center sm:px-0">
             {webTourProjects.map((project, idx) => {
               const isActive = idx === safeIndex;
               return (
-                <div
+                <button
                   key={project.slug}
+                  type="button"
                   onClick={() => setActiveIndex(idx)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveIndex(idx);
-                    }
-                  }}
-                  className={`flex w-[260px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-[20px] border p-5 text-left transition-all duration-200 sm:w-[280px] ${
+                  className={`relative shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                     isActive
-                      ? "border-[#121212] bg-[#FAFAFA]"
-                      : "border-black/[0.08] bg-white hover:border-black/20"
+                      ? "text-white"
+                      : "bg-[#F4F4F5] text-[#6F6F6F] hover:bg-black/[0.08] hover:text-[#121212]"
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#6F6F6F]">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#0284C7]">
-                        {project.engagementType}
-                      </span>
-                    </div>
-                    <h4 className="mt-2.5 text-[16px] font-semibold tracking-[-0.015em] text-[#121212]">
-                      {project.name}
-                    </h4>
-                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.5] text-[#6F6F6F]">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-black/[0.06] pt-3">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#121212] hover:underline"
-                    >
-                      Case study
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#6F6F6F] hover:text-[#121212]"
-                      >
-                        Live
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="tour-active-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-full bg-[#121212]"
+                    />
+                  )}
+                  <span className="relative z-10">{project.name}</span>
+                </button>
               );
             })}
           </div>
 
-          {/* Centered iPhone 16 Pro Safari Preview */}
-          <div className="mt-12 flex flex-col items-center">
-            <div className="relative w-[290px] sm:w-[310px]">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[2.5px] top-[96px] h-6 w-[3px] rounded-l-sm bg-[#3a3a40]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -left-[2.5px] top-[134px] h-11 w-[3px] rounded-l-sm bg-[#3a3a40]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -left-[2.5px] top-[188px] h-11 w-[3px] rounded-l-sm bg-[#3a3a40]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -right-[2.5px] top-[152px] h-16 w-[3px] rounded-r-sm bg-[#3a3a40]"
-              />
+          {/* Unified Split Studio Stage */}
+          <div className="relative mt-8 overflow-hidden rounded-[32px] border border-black/[0.07] bg-[#F7F7F5] p-6 sm:p-10 lg:p-12">
+            {/* Subtle Studio Corner Wash */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-75"
+              style={{
+                background: `
+                  radial-gradient(65% 65% at 0% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
+                  radial-gradient(60% 60% at 100% 0%, rgba(249, 115, 22, 0.12) 0%, transparent 70%)
+                `,
+              }}
+            />
 
-              <div className="rounded-[52px] bg-gradient-to-b from-[#3f3f46] via-[#27272a] to-[#3f3f46] p-[2.5px] shadow-[0_34px_75px_-20px_rgba(0,0,0,0.45)]">
-                <div className="rounded-[49.5px] bg-[#0b0b0d] p-[9px]">
-                  <div
-                    className="relative flex w-full flex-col overflow-hidden rounded-[41px] bg-white"
-                    style={{ aspectRatio: "390 / 844" }}
+            <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left: Editorial Project Spotlight */}
+              <div className="flex flex-col justify-between lg:col-span-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeProject.slug}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {/* iOS Status Bar + Dynamic Island */}
-                    <div className="relative z-20 flex h-[42px] shrink-0 items-center justify-between bg-white px-6 pt-1">
-                      <span className="text-[12px] font-semibold tracking-tight text-[#121212]">
-                        9:41
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[12px] font-semibold tracking-[0.08em] text-[#6F6F6F]">
+                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(webTourProjects.length).padStart(2, "0")}
                       </span>
-                      <div className="flex h-[24px] w-[92px] items-center justify-end rounded-full bg-[#0a0a0c] pr-2.5 shadow-inner ring-1 ring-white/[0.06]">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#1a2235] ring-1 ring-[#2a3b5c]/60" />
-                      </div>
-                      <div className="flex items-center gap-1.5 text-[#121212]">
-                        <Wifi className="h-3 w-3" />
-                        <div className="flex items-center gap-[1px]">
-                          <div className="h-[10px] w-[18px] rounded-[3px] border border-[#121212]/70 p-[1.5px]">
-                            <div className="h-full w-full rounded-[1.5px] bg-[#121212]" />
-                          </div>
-                          <span className="h-1 w-[1.5px] rounded-r-full bg-[#121212]/70" />
-                        </div>
-                      </div>
+                      <span className="text-black/20">·</span>
+                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0284C7] border border-black/[0.06]">
+                        {activeProject.engagementType}
+                      </span>
+                      <span className="text-[12px] font-medium text-[#202020]">
+                        {activeProject.status}
+                      </span>
                     </div>
 
-                    {/* Live Website Viewport */}
-                    <div className="relative flex-1 overflow-hidden bg-white">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={`${activeProject.slug}-${reloadKey}`}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="relative h-full w-full overflow-hidden bg-white"
+                    <h4 className="mt-5 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#121212] sm:text-[36px]">
+                      {activeProject.name}
+                    </h4>
+
+                    <p className="mt-4 max-w-[460px] text-[15.5px] leading-[1.6] text-[#6F6F6F]">
+                      {activeProject.summary}
+                    </p>
+
+                    {/* Verified Stack Pills */}
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {activeProject.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-black/[0.07] bg-white px-3.5 py-1 text-[12px] font-medium text-[#202020]"
                         >
-                          <iframe
-                            src={activeProject.liveUrl}
-                            title={`${activeProject.name} mobile preview`}
-                            className="absolute top-0 left-1/2 border-0 bg-white"
-                            style={{
-                              width: "390px",
-                              height: "136%",
-                              transform: "translateX(-50%) scale(0.736)",
-                              transformOrigin: "top center",
-                            }}
-                            loading="lazy"
-                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                          />
-                        </motion.div>
-                      </AnimatePresence>
+                          {tech}
+                        </span>
+                      ))}
                     </div>
 
-                    {/* iOS Safari Bottom Search Bar + Home Indicator */}
-                    <div className="relative z-20 shrink-0 border-t border-black/[0.06] bg-[#F8F8FA]/95 px-3.5 pt-2.5 pb-2 backdrop-blur-md">
-                      <div className="flex items-center justify-between gap-2 rounded-[14px] bg-white px-3 py-2 ring-1 ring-black/[0.06]">
-                        <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 pl-4">
-                          <Lock className="h-2.5 w-2.5 shrink-0 text-[#6F6F6F]" />
-                          <span className="truncate text-[11.5px] font-medium text-[#121212]">
-                            {activeProject.displayUrl}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setReloadKey((k) => k + 1)}
-                            aria-label="Reload preview"
-                            className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#6F6F6F] transition-colors hover:bg-black/[0.05] hover:text-[#121212]"
-                          >
-                            <RotateCw className="h-3 w-3" />
-                          </button>
-                          {activeProject.liveUrl && (
-                            <a
-                              href={activeProject.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="Open website in new tab"
-                              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#6F6F6F] transition-colors hover:bg-black/[0.05] hover:text-[#121212]"
-                            >
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                    {/* Crisp Pill Actions */}
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                      <Link
+                        href={`/work/${activeProject.slug}`}
+                        className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-[#202020] px-6 text-[13.5px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
+                      >
+                        Read Case Study
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                      {activeProject.liveUrl && (
+                        <a
+                          href={activeProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-[44px] items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-[13.5px] font-medium text-[#121212] transition-colors hover:bg-black/[0.03]"
+                        >
+                          Open Live Site
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                      {activeProject.repoUrl && (
+                        <a
+                          href={activeProject.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2 text-[13px] font-medium text-[#6F6F6F] transition-colors hover:text-[#121212]"
+                        >
+                          GitHub →
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
 
-                      <div className="mt-2.5 flex justify-center">
-                        <div className="h-[4px] w-[108px] rounded-full bg-[#121212]/80" />
+                {/* Prev / Next Navigation Controls */}
+                <div className="mt-10 flex items-center gap-3 border-t border-black/[0.07] pt-6">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous project"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-[#202020] transition-colors hover:bg-[#202020] hover:text-white"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next project"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-[#202020] transition-colors hover:bg-[#202020] hover:text-white"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  <span className="ml-2 text-[12.5px] font-medium text-[#6F6F6F]">
+                    Next:{" "}
+                    <strong className="font-semibold text-[#121212]">
+                      {webTourProjects[(safeIndex + 1) % webTourProjects.length].name}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+
+              {/* Right: Sleek Titanium iPhone 16 Pro Safari Preview */}
+              <div className="flex justify-center lg:col-span-6">
+                <div className="relative w-[284px] sm:w-[306px]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[96px] h-6 w-[3px] rounded-l-sm bg-[#3a3a40]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[134px] h-11 w-[3px] rounded-l-sm bg-[#3a3a40]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[188px] h-11 w-[3px] rounded-l-sm bg-[#3a3a40]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-[2.5px] top-[152px] h-16 w-[3px] rounded-r-sm bg-[#3a3a40]"
+                  />
+
+                  <div className="rounded-[52px] bg-gradient-to-b from-[#3f3f46] via-[#27272a] to-[#3f3f46] p-[2.5px] shadow-[0_32px_70px_-20px_rgba(0,0,0,0.38)]">
+                    <div className="rounded-[49.5px] bg-[#0b0b0d] p-[9px]">
+                      <div
+                        className="relative flex w-full flex-col overflow-hidden rounded-[41px] bg-white"
+                        style={{ aspectRatio: "390 / 844" }}
+                      >
+                        {/* iOS Status Bar + Dynamic Island */}
+                        <div className="relative z-20 flex h-[42px] shrink-0 items-center justify-between bg-white px-6 pt-1">
+                          <span className="text-[12px] font-semibold tracking-tight text-[#121212]">
+                            9:41
+                          </span>
+                          <div className="flex h-[24px] w-[92px] items-center justify-end rounded-full bg-[#0a0a0c] pr-2.5 shadow-inner ring-1 ring-white/[0.06]">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#1a2235] ring-1 ring-[#2a3b5c]/60" />
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[#121212]">
+                            <Wifi className="h-3 w-3" />
+                            <div className="flex items-center gap-[1px]">
+                              <div className="h-[10px] w-[18px] rounded-[3px] border border-[#121212]/70 p-[1.5px]">
+                                <div className="h-full w-full rounded-[1.5px] bg-[#121212]" />
+                              </div>
+                              <span className="h-1 w-[1.5px] rounded-r-full bg-[#121212]/70" />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Live Website Viewport */}
+                        <div className="relative flex-1 overflow-hidden bg-white">
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={`${activeProject.slug}-${reloadKey}`}
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.25 }}
+                              className="relative h-full w-full overflow-hidden bg-white"
+                            >
+                              <iframe
+                                src={activeProject.liveUrl}
+                                title={`${activeProject.name} mobile preview`}
+                                className="absolute top-0 left-1/2 border-0 bg-white"
+                                style={{
+                                  width: "390px",
+                                  height: "136%",
+                                  transform: "translateX(-50%) scale(0.736)",
+                                  transformOrigin: "top center",
+                                }}
+                                loading="lazy"
+                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                              />
+                            </motion.div>
+                          </AnimatePresence>
+                        </div>
+
+                        {/* iOS Safari Bottom Search Bar + Home Indicator */}
+                        <div className="relative z-20 shrink-0 border-t border-black/[0.06] bg-[#F8F8FA]/95 px-3.5 pt-2.5 pb-2 backdrop-blur-md">
+                          <div className="flex items-center justify-between gap-2 rounded-[14px] bg-white px-3 py-2 ring-1 ring-black/[0.06]">
+                            <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 pl-4">
+                              <Lock className="h-2.5 w-2.5 shrink-0 text-[#6F6F6F]" />
+                              <span className="truncate text-[11.5px] font-medium text-[#121212]">
+                                {activeProject.displayUrl}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => setReloadKey((k) => k + 1)}
+                                aria-label="Reload preview"
+                                className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#6F6F6F] transition-colors hover:bg-black/[0.05] hover:text-[#121212]"
+                              >
+                                <RotateCw className="h-3 w-3" />
+                              </button>
+                              {activeProject.liveUrl && (
+                                <a
+                                  href={activeProject.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label="Open website in new tab"
+                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#6F6F6F] transition-colors hover:bg-black/[0.05] hover:text-[#121212]"
+                                >
+                                  <ArrowUpRight className="h-3.5 w-3.5" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="mt-2.5 flex justify-center">
+                            <div className="h-[4px] w-[108px] rounded-full bg-[#121212]/80" />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Carousel Controls */}
-            <div className="mt-6 flex items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous project"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#202020] transition-colors hover:bg-[#202020] hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-
-              <div className="flex items-center gap-1.5">
-                {webTourProjects.map((p, i) => (
-                  <button
-                    key={p.slug}
-                    type="button"
-                    onClick={() => setActiveIndex(i)}
-                    aria-label={`Select ${p.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      i === safeIndex
-                        ? "w-6 bg-[#202020]"
-                        : "w-2 bg-black/15 hover:bg-black/30"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next project"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#202020] transition-colors hover:bg-[#202020] hover:text-white"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="mt-8">
-              <Link
-                href="/work"
-                className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
-              >
-                View all {PROJECTS.length} case studies
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+          {/* Centered View All Case Studies Pill Button */}
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/work"
+              className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
+            >
+              View all {PROJECTS.length} case studies
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
       </div>
