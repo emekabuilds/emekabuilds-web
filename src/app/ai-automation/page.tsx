@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AutomationVectorVisual } from "@/components/DivisionVisuals";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -13,203 +14,174 @@ const automationServices = [
   {
     number: "01",
     title: "Business Workflow Automation",
-    problem:
-      "Teams lose hours every week copying data between forms, spreadsheets, emails, and internal tools.",
-    solution:
-      "We map your operational steps and build reliable event-driven pipelines that move and transform data automatically.",
-    whoBenefits: "Operations teams, agencies, service businesses, and founders.",
-    deliverable:
-      "Production workflow pipeline, error handling, and clear operational documentation.",
+    problem: "Hours lost copying data between forms, spreadsheets, and tools.",
+    solution: "Event-driven pipelines that move and process data automatically.",
+    whoBenefits: "Operations teams, agencies, and founders.",
+    deliverable: "Production workflow pipeline + documentation.",
   },
   {
     number: "02",
     title: "AI Agents & Assistants",
-    problem:
-      "Internal teams spend significant time searching documents, drafting routine responses, and triaging requests.",
-    solution:
-      "We build purpose-built AI assistants connected to your approved knowledge base and business tools with human-in-the-loop controls where needed.",
-    whoBenefits: "Founders, knowledge-heavy teams, and customer-facing organizations.",
-    deliverable:
-      "Custom AI assistant interface or backend agent integrated with your tools.",
+    problem: "Teams spend too much time searching docs and drafting routine replies.",
+    solution: "Custom AI assistants grounded in your approved knowledge and tools.",
+    whoBenefits: "Founders and customer-facing organizations.",
+    deliverable: "Custom AI assistant integrated with your stack.",
   },
   {
     number: "03",
     title: "Customer Support Automation",
-    problem:
-      "Slow first responses and repetitive FAQ tickets overload support staff and frustrate customers.",
-    solution:
-      "Automated triage classifies incoming enquiries, answers common questions accurately from approved documentation, and escalates complex cases with context.",
-    whoBenefits: "E-commerce stores, SaaS platforms, and hospitality/service brands.",
-    deliverable:
-      "Automated support routing, response drafts or replies, and escalation alerts.",
+    problem: "Slow first responses and repetitive FAQ tickets overload staff.",
+    solution: "Automated triage answers common questions and escalates complex cases.",
+    whoBenefits: "E-commerce, SaaS, and service brands.",
+    deliverable: "Automated support routing, replies, and alerts.",
   },
   {
     number: "04",
     title: "Lead Generation & Qualification",
-    problem:
-      "Inbound leads go cold when enquiries sit unread or when sales teams cannot tell which prospects fit best.",
-    solution:
-      "Incoming enquiries are analyzed by AI, scored against your criteria, logged into your CRM, and routed to the right person immediately.",
-    whoBenefits: "B2B services, consulting firms, real estate, and agencies.",
-    deliverable:
-      "Automated lead intake, qualification logic, CRM sync, and instant team alerts.",
+    problem: "Inbound leads go cold when enquiries sit unread.",
+    solution: "AI scores incoming enquiries, logs them in your CRM, and alerts sales.",
+    whoBenefits: "B2B services, consulting firms, and agencies.",
+    deliverable: "Automated lead intake, CRM sync, and instant alerts.",
   },
   {
     number: "05",
     title: "Marketing & Social Media Automation",
-    problem:
-      "Maintaining consistent publishing across multiple platforms manually is time-consuming and easy to fall behind on.",
-    solution:
-      "Structured content pipelines prepare, format, schedule, and publish posts across social channels with consistent brand rules.",
-    whoBenefits: "Brands, creators, media teams, and marketing departments.",
-    deliverable:
-      "End-to-end publishing automation workflow with scheduling and status tracking.",
+    problem: "Consistent daily publishing across platforms is hard to sustain manually.",
+    solution: "Automated topic discovery, AI copy generation, and scheduled posting.",
+    whoBenefits: "Brands, creators, and marketing teams.",
+    deliverable: "End-to-end scheduled publishing workflow.",
   },
   {
     number: "06",
     title: "Browser & Task Automation",
-    problem:
-      "Some platforms lack official APIs, forcing teams to repeat tedious browser clicks, exports, or account management tasks manually.",
-    solution:
-      "We engineer controlled browser automations and extensions that execute repetitive web tasks reliably and cleanly.",
-    whoBenefits: "Digital operators, content managers, and administrative teams.",
-    deliverable:
-      "Custom browser automation script or extension with clear controls and logs.",
+    problem: "Platforms without APIs force repetitive manual clicking.",
+    solution: "Controlled browser scripts and extensions that automate web tasks.",
+    whoBenefits: "Digital operators and administrative teams.",
+    deliverable: "Custom browser automation or Chrome extension.",
   },
   {
     number: "07",
     title: "Business System Integrations",
-    problem:
-      "Disconnected payment processors, CRMs, booking tools, and messaging apps create blind spots and manual reconciliation.",
-    solution:
-      "We connect your tools via webhooks and REST APIs—such as Square, Paystack, Stripe, CRMs, and email—so systems stay synchronized.",
-    whoBenefits: "Growing businesses operating across multiple SaaS platforms.",
-    deliverable:
-      "Secure API and webhook integration layer with verified event handling.",
+    problem: "Disconnected payments, CRMs, and messaging tools create blind spots.",
+    solution: "Secure webhook and REST API integrations across your SaaS tools.",
+    whoBenefits: "Growing businesses using multiple cloud tools.",
+    deliverable: "Verified API & webhook integration layer.",
   },
   {
     number: "08",
     title: "Reporting & Administrative Automation",
-    problem:
-      "Compiling weekly summaries, invoice checks, and operational updates manually delays decision-making.",
-    solution:
-      "Scheduled automations gather data from your sources, summarize key activity, and deliver clean reports to email or Slack.",
-    whoBenefits: "Business owners, finance/admin leads, and operations managers.",
-    deliverable:
-      "Automated scheduled reporting pipeline with formatted summaries.",
+    problem: "Compiling weekly summaries and checks manually delays decisions.",
+    solution: "Scheduled pipelines pull metrics and deliver clean summaries to email or Slack.",
+    whoBenefits: "Business owners and operations leads.",
+    deliverable: "Automated scheduled reporting pipeline.",
   },
 ];
 
 export default function AiAutomationPage() {
   return (
     <main className="min-h-screen bg-white text-[#202020]">
-      {/* Page Hero */}
-      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-16 pt-[148px] md:rounded-b-[48px] md:pb-24 md:pt-[172px]">
+      {/* Page Hero — Unified Cerulean/Coral Ambient Wash */}
+      <section className="relative overflow-x-clip bg-white pb-16 pt-[148px] md:pb-24 md:pt-[176px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.65) 0%, rgba(218, 246, 247, 0.3) 55%, rgba(255, 255, 255, 0) 100%),
-              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.7) 0%, rgba(236, 205, 186, 0.35) 52%, rgba(255, 255, 255, 0) 100%)
+              radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
             `,
           }}
         />
         <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="max-w-[740px]">
-            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-              Division 01 · Primary Focus
-            </span>
-            <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
-              <span className="block font-semibold">AI Automation</span>
-              <span className="block font-normal text-[#202020]">
-                built around your real business operations.
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0284C7]">
+                Division 01 · Primary Focus
               </span>
-            </h1>
-            <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              We partner with businesses in Nigeria and internationally to
-              eliminate repetitive manual work, connect disconnected tools, and
-              deploy practical AI workflows that run reliably behind the scenes.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/contact?service=ai-automation"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
-              >
-                Book an Automation Consultation
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
-              >
-                See Automation Work
-              </Link>
+              <h1 className="mt-5 text-[34px] leading-[1.1] tracking-[-0.025em] text-black sm:text-[50px]">
+                <span className="block font-semibold">AI Automation</span>
+                <span className="mt-1 block bg-gradient-to-r from-[#121212] via-[#0284C7] to-[#EA580C] bg-clip-text font-medium text-transparent">
+                  built for real operations.
+                </span>
+              </h1>
+              <p className="mt-5 max-w-[540px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
+                Eliminate repetitive manual work, connect your tools, and run
+                dependable AI workflows behind the scenes.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/contact?service=ai-automation"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                >
+                  Book an Automation Consultation
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full border border-black/[0.08] bg-white/85 px-6 text-[14px] font-medium text-[#202020] transition-colors hover:bg-white"
+                >
+                  See Automation Work
+                </Link>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-[28px] bg-[#111111] lg:col-span-5">
+              <AutomationVectorVisual />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8 Automation Capabilities */}
-      <section className="py-16 md:py-24">
+      {/* 8 Automation Capabilities — Warm Stone Band with Flat Crisp Cards */}
+      <section className="border-y border-black/[0.06] bg-[#F7F7F5] py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="max-w-[640px]">
-            <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
-              What we automate
+          <div className="max-w-[580px]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#EA580C]">
+              Capabilities
+            </span>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
+              What we automate.
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.55] text-[#6F6F6F]">
-              Every engagement starts with your actual process and ends with a
-              documented, maintainable system your team can rely on.
-            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {automationServices.map((service) => (
               <article
                 key={service.number}
-                className="card-light flex flex-col justify-between rounded-[24px] p-7 sm:p-8"
+                className="flex flex-col justify-between rounded-[24px] border border-black/[0.08] bg-white p-7"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0284C7]">
                     {service.number}
                   </span>
-                  <h3 className="mt-2.5 text-[20px] font-semibold tracking-[-0.02em] text-[#121212]">
+                  <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.02em] text-[#121212]">
                     {service.title}
                   </h3>
 
-                  <dl className="mt-5 space-y-3.5 text-[14px] leading-[1.55]">
+                  <dl className="mt-4 space-y-2.5 text-[14px] leading-[1.55]">
                     <div>
-                      <dt className="font-semibold text-[#121212]">
-                        The problem it solves
+                      <dt className="inline font-semibold text-[#121212]">
+                        Problem:{" "}
                       </dt>
-                      <dd className="mt-0.5 text-[#6F6F6F]">
-                        {service.problem}
-                      </dd>
+                      <dd className="inline text-[#6F6F6F]">{service.problem}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#121212]">
-                        How it works
+                      <dt className="inline font-semibold text-[#121212]">
+                        Solution:{" "}
                       </dt>
-                      <dd className="mt-0.5 text-[#6F6F6F]">
-                        {service.solution}
-                      </dd>
+                      <dd className="inline text-[#6F6F6F]">{service.solution}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#121212]">
-                        Who benefits
+                      <dt className="inline font-semibold text-[#121212]">
+                        Best for:{" "}
                       </dt>
-                      <dd className="mt-0.5 text-[#6F6F6F]">
-                        {service.whoBenefits}
-                      </dd>
+                      <dd className="inline text-[#6F6F6F]">{service.whoBenefits}</dd>
                     </div>
                   </dl>
                 </div>
 
-                <div className="mt-6 border-t border-black/[0.06] pt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
-                    What you receive
-                  </p>
-                  <p className="mt-1 text-[13.5px] font-medium text-[#202020]">
-                    {service.deliverable}
+                <div className="mt-5 border-t border-black/[0.06] pt-4">
+                  <p className="text-[12.5px] font-medium text-[#121212]">
+                    Deliverable: <span className="font-normal text-[#6F6F6F]">{service.deliverable}</span>
                   </p>
                 </div>
               </article>
@@ -220,7 +192,7 @@ export default function AiAutomationPage() {
 
       <CtaBand
         heading="Ready to automate a bottleneck in your business?"
-        subheading="Share the manual process slowing your team down. We will assess whether AI automation is the right fit and map out a practical implementation plan."
+        subheading="Share the manual process slowing your team down and we'll map out the cleanest solution."
         ctaLabel="Discuss Your Automation"
         href="/contact?service=ai-automation"
       />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { AiProductsVectorVisual } from "@/components/DivisionVisuals";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -12,75 +13,77 @@ export const metadata: Metadata = {
 
 const currentCapabilities = [
   {
-    title: "YouTube Sermon Content Indexing",
-    detail:
-      "Ingests and structures sermon transcripts from YouTube channels into a searchable database.",
+    title: "YouTube Sermon Indexing",
+    detail: "Ingests church sermon transcripts into a searchable database.",
   },
   {
     title: "Natural-Language Questions",
-    detail:
-      "Allows users to ask everyday questions about topics, teachings, or scriptures covered in church messages.",
+    detail: "Ask everyday questions about teachings or scriptures.",
   },
   {
     title: "Source-Grounded Answers",
-    detail:
-      "Generates responses anchored directly to actual indexed sermon content rather than generic, unverified text.",
+    detail: "Responses anchored directly to actual indexed sermons.",
   },
   {
-    title: "Relevant Sermon References & Timestamps",
-    detail:
-      "Links answers back to specific sermons and video timestamps so listeners can jump straight to the exact moment.",
+    title: "Timestamp Navigation",
+    detail: "Links answers straight to the exact video moment.",
   },
 ];
 
 const plannedCapabilities = [
-  "Expanded multi-church channel workspaces and custom organization portals",
-  "Saved study collections, sermon summaries, and shareable scripture notes",
-  "Deeper audio/video ingestion pipelines beyond YouTube sources",
+  "Multi-church workspaces and organization portals",
+  "Saved study collections and shareable scripture notes",
+  "Audio/video ingestion beyond YouTube sources",
 ];
 
 export default function AiProductsPage() {
   return (
     <main className="min-h-screen bg-white text-[#202020]">
       {/* Page Hero */}
-      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-16 pt-[148px] md:rounded-b-[48px] md:pb-24 md:pt-[172px]">
+      <section className="relative overflow-x-clip bg-white pb-16 pt-[148px] md:pb-24 md:pt-[176px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.6) 0%, rgba(218, 246, 247, 0.28) 55%, rgba(255, 255, 255, 0) 100%),
-              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.65) 0%, rgba(236, 205, 186, 0.32) 52%, rgba(255, 255, 255, 0) 100%)
+              radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
             `,
           }}
         />
         <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="max-w-[740px]">
-            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-              Division 03 · AI Products
-            </span>
-            <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
-              <span className="block font-semibold">Proprietary AI products,</span>
-              <span className="block font-normal text-[#202020]">
-                built to solve real-world problems.
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#EA580C]">
+                Division 03 · AI Products
               </span>
-            </h1>
-            <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              Alongside client engineering, EmekaBuilds develops and owns
-              focused AI-powered software products—starting with Sermon AI.
-            </p>
+              <h1 className="mt-5 text-[34px] leading-[1.1] tracking-[-0.025em] text-black sm:text-[50px]">
+                <span className="block font-semibold">Proprietary AI products,</span>
+                <span className="mt-1 block bg-gradient-to-r from-[#121212] via-[#0284C7] to-[#EA580C] bg-clip-text font-medium text-transparent">
+                  built in-house.
+                </span>
+              </h1>
+              <p className="mt-5 max-w-[540px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
+                Alongside client builds, EmekaBuilds develops and owns focused
+                AI software—starting with Sermon AI.
+              </p>
+            </div>
+
+            <div className="rounded-[28px] border border-black/[0.08] bg-white/90 py-4 lg:col-span-5">
+              <AiProductsVectorVisual />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Featured Product: Sermon AI */}
-      <section className="py-16 md:py-24">
+      <section className="border-y border-black/[0.06] bg-[#F7F7F5] py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="rounded-[32px] bg-[#111111] p-8 text-white sm:p-12">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-8">
               <div>
-                <span className="inline-flex rounded-full bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
-                  First Proprietary Product · Active Development
+                <span className="inline-flex rounded-full bg-[#FB923C]/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FDBA74]">
+                  First Product · In Development
                 </span>
                 <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.02em] text-white sm:text-[40px]">
                   Sermon AI
@@ -91,30 +94,29 @@ export default function AiProductsPage() {
                   href="https://sermon-ai-nu.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-white px-5 text-[14px] font-semibold text-[#121212] transition-colors hover:bg-white/90"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-white px-6 text-[14px] font-semibold text-[#121212] transition-colors hover:bg-white/90"
                 >
                   Preview Sermon AI
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <Link
-                  href="/contact"
-                  className="inline-flex h-[42px] items-center rounded-full border border-white/20 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
+                  href="/contact?service=ai-products"
+                  className="inline-flex h-[42px] items-center rounded-full border border-white/20 px-6 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
                 >
                   Request Early Access
                 </Link>
               </div>
             </div>
 
-            <p className="mt-8 max-w-[760px] text-[17px] leading-[1.65] text-white/85">
+            <p className="mt-7 max-w-[740px] text-[16.5px] leading-[1.6] text-white/85">
               An AI-powered sermon intelligence platform that allows people to
               ask questions about church messages and discover answers grounded
               in actual sermons, with references to relevant video timestamps.
             </p>
 
-            {/* Clear Distinction: Current vs Planned */}
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
                   Current Core Capabilities
                 </h3>
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -123,10 +125,10 @@ export default function AiProductsPage() {
                       key={item.title}
                       className="card-dark rounded-[20px] p-5"
                     >
-                      <h4 className="text-[15.5px] font-semibold text-white">
+                      <h4 className="text-[15px] font-semibold text-white">
                         {item.title}
                       </h4>
-                      <p className="mt-2 text-[13.5px] leading-[1.55] text-white/65">
+                      <p className="mt-1.5 text-[13.5px] leading-[1.55] text-white/65">
                         {item.detail}
                       </p>
                     </div>
@@ -136,17 +138,13 @@ export default function AiProductsPage() {
 
               <div className="lg:col-span-5">
                 <div className="card-dark h-full rounded-[22px] p-6">
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDBA74]">
                     Planned Roadmap (Not Yet Live)
                   </h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.55] text-white/60">
-                    We clearly separate what is built today from what is planned
-                    next:
-                  </p>
                   <ul className="mt-5 space-y-3.5 text-[14px] leading-[1.55] text-white/80">
                     {plannedCapabilities.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FB923C]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -159,9 +157,10 @@ export default function AiProductsPage() {
       </section>
 
       <CtaBand
-        heading="Interested in Sermon AI or partnering on an AI product?"
-        subheading="Reach out for early access, church pilot enquiries, or to discuss building a practical AI product for your organization."
+        heading="Interested in Sermon AI or building an AI product?"
+        subheading="Reach out for early access, pilot enquiries, or custom AI product engineering."
         ctaLabel="Get in Touch"
+        href="/contact?service=ai-products"
       />
     </main>
   );

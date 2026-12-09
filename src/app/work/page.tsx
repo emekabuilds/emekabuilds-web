@@ -16,31 +16,31 @@ export default function WorkPage() {
   return (
     <main className="min-h-screen bg-white text-[#202020]">
       {/* Page Hero */}
-      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-12 pt-[148px] md:rounded-b-[48px] md:pb-16 md:pt-[172px]">
+      <section className="relative overflow-x-clip bg-white pb-12 pt-[148px] md:pb-16 md:pt-[176px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.6) 0%, rgba(218, 246, 247, 0.28) 55%, rgba(255, 255, 255, 0) 100%),
-              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.65) 0%, rgba(236, 205, 186, 0.32) 52%, rgba(255, 255, 255, 0) 100%)
+              radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
             `,
           }}
         />
         <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
           <div className="max-w-[740px]">
-            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
+            <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#EA580C]">
               Work &amp; Case Studies
             </span>
-            <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
+            <h1 className="mt-5 text-[34px] leading-[1.1] tracking-[-0.025em] text-black sm:text-[50px]">
               <span className="block font-semibold">Selected builds,</span>
-              <span className="block font-normal text-[#202020]">
+              <span className="mt-1 block bg-gradient-to-r from-[#121212] via-[#0284C7] to-[#EA580C] bg-clip-text font-medium text-transparent">
                 documented honestly.
               </span>
             </h1>
-            <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              Every project below has its own detailed case study covering the
-              problem, solution, system architecture, and verified technologies.
+            <p className="mt-4 max-w-[560px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
+              Real AI automations, proprietary products, and full-stack web
+              platforms with full technical case studies.
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SoftwareVectorVisual } from "@/components/DivisionVisuals";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -14,57 +15,57 @@ const capabilities = [
     number: "01",
     title: "Business Websites",
     description:
-      "Fast, conversion-focused websites built with clean architecture, clear messaging, and strong SEO foundations for Nigerian and international brands.",
-    outcome: "Credible digital presence built for conversion and speed",
+      "Fast, conversion-focused websites built with clean architecture and strong SEO foundations.",
+    outcome: "Credible digital presence built for speed",
   },
   {
     number: "02",
     title: "Web Applications",
     description:
-      "Custom full-stack web applications tailored to your operational workflows, customer portals, booking systems, and event platforms.",
-    outcome: "Reliable software designed around how your business actually works",
+      "Custom full-stack portals, booking systems, and event platforms built around your operations.",
+    outcome: "Tailored software engineered for daily use",
   },
   {
     number: "03",
     title: "SaaS Platforms",
     description:
-      "Multi-user software products engineered with authentication, role-based access, database architecture, and subscription-ready billing foundations.",
-    outcome: "Scalable product architecture ready for real users",
+      "Multi-user products with authentication, role access, databases, and billing foundations.",
+    outcome: "Scalable architecture ready for growth",
   },
   {
     number: "04",
     title: "E-Commerce Systems",
     description:
-      "Custom online ordering storefronts, corporate catering checkout flows, and digital ticketing systems with automated order notifications.",
-    outcome: "Smooth purchasing flows with dependable payment handling",
+      "Custom ordering storefronts and ticketing platforms with automated payment confirmations.",
+    outcome: "Smooth checkout & dependable order sync",
   },
   {
     number: "05",
     title: "Admin Dashboards",
     description:
-      "Clean internal control panels for managing orders, customers, inventory, staff operations, and reporting without wrestling with spreadsheets.",
-    outcome: "Clear operational visibility for your team",
+      "Clean internal panels to manage orders, customers, staff, and reporting in one place.",
+    outcome: "Clear operational visibility",
   },
   {
     number: "06",
     title: "Backend Systems & APIs",
     description:
-      "Structured server-side APIs, PostgreSQL/Prisma data models, webhook handlers, and background workflows engineered for maintainability.",
-    outcome: "Clean, documented backend infrastructure",
+      "Structured server APIs, PostgreSQL/Prisma data models, and reliable webhook handlers.",
+    outcome: "Maintainable, well-documented infrastructure",
   },
   {
     number: "07",
-    title: "Payment & Third-Party Integrations",
+    title: "Payment & API Integrations",
     description:
-      "Secure integrations with Paystack, Square, Stripe, email providers, CRMs, and external SaaS platforms—verified end to end.",
-    outcome: "Connected systems with fewer manual handoffs",
+      "Verified integrations with Paystack, Square, Stripe, CRMs, and email providers.",
+    outcome: "Connected systems with zero manual handoffs",
   },
   {
     number: "08",
     title: "MVP Development",
     description:
-      "Focused engineering for founders turning a validated idea into a working first version—prioritizing core functionality and clean code you can build on.",
-    outcome: "A real, deployable product without bloated timelines",
+      "Focused engineering for founders turning a validated idea into a live first version.",
+    outcome: "Clean, deployable product you own completely",
   },
 ];
 
@@ -72,82 +73,86 @@ export default function SoftwareEngineeringPage() {
   return (
     <main className="min-h-screen bg-white text-[#202020]">
       {/* Page Hero */}
-      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-16 pt-[148px] md:rounded-b-[48px] md:pb-24 md:pt-[172px]">
+      <section className="relative overflow-x-clip bg-white pb-16 pt-[148px] md:pb-24 md:pt-[176px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.6) 0%, rgba(218, 246, 247, 0.28) 55%, rgba(255, 255, 255, 0) 100%),
-              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.65) 0%, rgba(236, 205, 186, 0.32) 52%, rgba(255, 255, 255, 0) 100%)
+              radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
             `,
           }}
         />
         <div className="relative mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="max-w-[740px]">
-            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-              Division 02 · Software Engineering
-            </span>
-            <h1 className="mt-5 text-[34px] leading-[1.12] tracking-[-0.025em] text-black sm:text-[48px]">
-              <span className="block font-semibold">Custom software,</span>
-              <span className="block font-normal text-[#202020]">
-                engineered for reliability and growth.
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex h-[28px] items-center rounded-full border border-black/[0.08] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0284C7]">
+                Division 02 · Software Engineering
               </span>
-            </h1>
-            <p className="mt-5 max-w-[620px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
-              We build web platforms, internal applications, and backend systems
-              using modern TypeScript, Next.js, and cloud databases—prioritizing
-              clarity, performance, and long-term maintainability.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
-              >
-                Discuss Your Software Project
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
-              >
-                Explore Shipped Platforms
-              </Link>
+              <h1 className="mt-5 text-[34px] leading-[1.1] tracking-[-0.025em] text-black sm:text-[50px]">
+                <span className="block font-semibold">Custom software,</span>
+                <span className="mt-1 block bg-gradient-to-r from-[#121212] via-[#0284C7] to-[#EA580C] bg-clip-text font-medium text-transparent">
+                  engineered for reliability.
+                </span>
+              </h1>
+              <p className="mt-5 max-w-[540px] text-[16px] leading-[1.55] text-[#6F6F6F] sm:text-[18px]">
+                Full-stack Next.js platforms, APIs, and internal tools built for
+                speed, clarity, and long-term ownership.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/contact?service=software"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                >
+                  Discuss Your Software Project
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full border border-black/[0.08] bg-white/85 px-6 text-[14px] font-medium text-[#202020] transition-colors hover:bg-white"
+                >
+                  Explore Shipped Platforms
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-black/[0.08] bg-white/90 py-4 lg:col-span-5">
+              <SoftwareVectorVisual />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Capabilities Grid */}
-      <section className="py-16 md:py-24">
+      {/* Capabilities Grid — Warm Stone Band */}
+      <section className="border-y border-black/[0.06] bg-[#F7F7F5] py-20 md:py-28">
         <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-          <div className="max-w-[620px]">
-            <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
-              Engineering capabilities
+          <div className="max-w-[580px]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
+              Engineering Capabilities
+            </span>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-black sm:text-[34px]">
+              Built to hold up in production.
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.55] text-[#6F6F6F]">
-              Clean codebases, structured data models, and thoughtful user
-              interfaces designed to hold up in production.
-            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {capabilities.map((cap) => (
               <article
                 key={cap.number}
-                className="card-light flex flex-col justify-between rounded-[24px] p-7 sm:p-8"
+                className="flex flex-col justify-between rounded-[24px] border border-black/[0.08] bg-white p-7"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6F6F6F]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0284C7]">
                     {cap.number}
                   </span>
-                  <h3 className="mt-2.5 text-[20px] font-semibold tracking-[-0.02em] text-[#121212]">
+                  <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.02em] text-[#121212]">
                     {cap.title}
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.6] text-[#6F6F6F]">
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#6F6F6F]">
                     {cap.description}
                   </p>
                 </div>
-                <div className="mt-6 border-t border-black/[0.06] pt-4">
+                <div className="mt-5 border-t border-black/[0.06] pt-4">
                   <p className="text-[13px] font-medium text-[#202020]">
                     {cap.outcome}
                   </p>
@@ -160,8 +165,9 @@ export default function SoftwareEngineeringPage() {
 
       <CtaBand
         heading="Planning a custom website, platform, or MVP?"
-        subheading="Tell us what you need to build and we will outline a clear architecture, timeline, and engineering approach."
+        subheading="Share what you need to build and we'll map out a clean architecture and timeline."
         ctaLabel="Start a Conversation"
+        href="/contact?service=software"
       />
     </main>
   );

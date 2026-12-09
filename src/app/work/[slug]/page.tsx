@@ -44,14 +44,14 @@ export default async function CaseStudyPage({
   return (
     <main className="min-h-screen bg-white text-[#202020]">
       {/* Case Study Hero */}
-      <section className="relative overflow-x-clip rounded-b-[40px] bg-white pb-16 pt-[140px] md:rounded-b-[48px] md:pb-24 md:pt-[168px]">
+      <section className="relative overflow-x-clip bg-white pb-16 pt-[140px] md:pb-24 md:pt-[168px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(103% 82% at -30% 84%, rgba(157, 202, 209, 0.58) 0%, rgba(218, 246, 247, 0.25) 55%, rgba(255, 255, 255, 0) 100%),
-              radial-gradient(82% 72% at 115% 82%, rgba(223, 181, 157, 0.62) 0%, rgba(236, 205, 186, 0.3) 52%, rgba(255, 255, 255, 0) 100%)
+              radial-gradient(95% 78% at -22% 84%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.12) 48%, rgba(255, 255, 255, 0) 100%),
+              radial-gradient(82% 72% at 114% 80%, rgba(249, 115, 22, 0.24) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(255, 255, 255, 0) 100%)
             `,
           }}
         />
