@@ -25,18 +25,30 @@ const webTourProjects = PROJECTS.filter(
 export function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reloadKey, setReloadKey] = useState(0);
+  const [loadedSlugs, setLoadedSlugs] = useState<Record<string, boolean>>({});
+  const [visitedSlugs, setVisitedSlugs] = useState<string[]>([
+    webTourProjects[0]?.slug ?? "",
+  ]);
 
   const safeIndex = activeIndex >= webTourProjects.length ? 0 : activeIndex;
   const activeProject = webTourProjects[safeIndex];
 
+  const selectIndex = (idx: number) => {
+    setActiveIndex(idx);
+    const slug = webTourProjects[idx]?.slug;
+    if (slug) {
+      setVisitedSlugs((prev) => (prev.includes(slug) ? prev : [...prev, slug]));
+    }
+  };
+
   const handlePrev = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + webTourProjects.length) % webTourProjects.length
+    selectIndex(
+      (safeIndex - 1 + webTourProjects.length) % webTourProjects.length
     );
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % webTourProjects.length);
+    selectIndex((safeIndex + 1) % webTourProjects.length);
   };
 
   return (
@@ -140,7 +152,7 @@ export function Portfolio() {
                 <button
                   key={project.slug}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => selectIndex(idx)}
                   className={`relative shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? "text-white"
@@ -333,76 +345,101 @@ export function Portfolio() {
                           </div>
                         </div>
 
-                        {/* Live Website Viewport */}
-                        <div className="relative flex-1 overflow-hidden bg-white">
-                          <AnimatePresence mode="wait">
-                            <motion.div
-                              key={`${activeProject.slug}-${reloadKey}`}
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              exit={{ opacity: 0 }}
-                              transition={{ duration: 0.25 }}
-                              className="relative h-full w-full overflow-hidden bg-white"
-                            >
-                              {activeProject.embedBlocked ? (
-                                <div className="flex h-full flex-col justify-between bg-[#FAFAFA] p-5 text-left">
-                                  <div>
-                                    <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#EA580C]">
-                                      {activeProject.engagementType} · {activeProject.status}
-                                    </span>
-                                    <h5 className="mt-2.5 text-[20px] font-semibold tracking-tight text-[#121212]">
-                                      {activeProject.name}
-                                    </h5>
-                                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#6F6F6F]">
-                                      {activeProject.summary}
-                                    </p>
+                        {/* Cached Multi-Iframe Viewport (Instant Smooth Switching, No Sandbox Crash) */}
+                        <div className="relative flex-1 overflow-hidden bg-[#FAFAFA]">
+                          {webTourProjects.map((project) => {
+                            const isCurrent = project.slug === activeProject.slug;
+                            const isVisited = visitedSlugs.includes(project.slug);
+                            const isLoaded = Boolean(loadedSlugs[project.slug]);
 
-                                    <div className="mt-4 space-y-2">
-                                      {activeProject.howItWorks.map((step) => (
-                                        <div
-                                          key={step.step}
-                                          className="flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white px-3 py-2.5"
-                                        >
-                                          <span className="text-[10px] font-semibold text-[#0284C7]">
-                                            {step.step}
-                                          </span>
-                                          <span className="text-[12px] font-medium text-[#121212]">
-                                            {step.title}
-                                          </span>
-                                        </div>
-                                      ))}
+                            if (!isVisited && !isCurrent) return null;
+
+                            return (
+                              <div
+                                key={project.slug}
+                                aria-hidden={!isCurrent}
+                                className={`absolute inset-0 transition-opacity duration-300 ${
+                                  isCurrent
+                                    ? "z-10 opacity-100 pointer-events-auto"
+                                    : "z-0 opacity-0 pointer-events-none"
+                                }`}
+                              >
+                                {project.embedBlocked ? (
+                                  <div className="flex h-full flex-col justify-between bg-[#FAFAFA] p-5 text-left">
+                                    <div>
+                                      <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#EA580C]">
+                                        {project.engagementType} · {project.status}
+                                      </span>
+                                      <h5 className="mt-2.5 text-[20px] font-semibold tracking-tight text-[#121212]">
+                                        {project.name}
+                                      </h5>
+                                      <p className="mt-2 text-[12.5px] leading-relaxed text-[#6F6F6F]">
+                                        {project.summary}
+                                      </p>
+
+                                      <div className="mt-4 space-y-2">
+                                        {project.howItWorks.map((step) => (
+                                          <div
+                                            key={step.step}
+                                            className="flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white px-3 py-2.5"
+                                          >
+                                            <span className="text-[10px] font-semibold text-[#0284C7]">
+                                              {step.step}
+                                            </span>
+                                            <span className="text-[12px] font-medium text-[#121212]">
+                                              {step.title}
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
                                     </div>
-                                  </div>
 
-                                  {activeProject.liveUrl && (
-                                    <a
-                                      href={activeProject.liveUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#202020] py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black"
-                                    >
-                                      Open {activeProject.name}
-                                      <ArrowUpRight className="h-3.5 w-3.5" />
-                                    </a>
-                                  )}
-                                </div>
-                              ) : (
-                                <iframe
-                                  src={activeProject.liveUrl}
-                                  title={`${activeProject.name} mobile preview`}
-                                  className="absolute top-0 left-1/2 border-0 bg-white"
-                                  style={{
-                                    width: "390px",
-                                    height: "136%",
-                                    transform: "translateX(-50%) scale(0.736)",
-                                    transformOrigin: "top center",
-                                  }}
-                                  loading="lazy"
-                                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                                />
-                              )}
-                            </motion.div>
-                          </AnimatePresence>
+                                    {project.liveUrl && (
+                                      <a
+                                        href={project.liveUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#202020] py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black"
+                                      >
+                                        Open {project.name}
+                                        <ArrowUpRight className="h-3.5 w-3.5" />
+                                      </a>
+                                    )}
+                                  </div>
+                                ) : (
+                                  <div className="relative h-full w-full overflow-hidden bg-white">
+                                    {!isLoaded && (
+                                      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#FAFAFA]">
+                                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-black/15 border-t-[#121212]" />
+                                        <span className="text-[11px] font-medium text-[#6F6F6F]">
+                                          Loading {project.name}…
+                                        </span>
+                                      </div>
+                                    )}
+                                    <iframe
+                                      key={isCurrent ? `${project.slug}-${reloadKey}` : project.slug}
+                                      src={project.liveUrl}
+                                      title={`${project.name} mobile preview`}
+                                      onLoad={() =>
+                                        setLoadedSlugs((prev) => ({
+                                          ...prev,
+                                          [project.slug]: true,
+                                        }))
+                                      }
+                                      className="absolute top-0 left-1/2 border-0 bg-white"
+                                      style={{
+                                        width: "390px",
+                                        height: "136%",
+                                        transform: "translateX(-50%) scale(0.736)",
+                                        transformOrigin: "top center",
+                                      }}
+                                      referrerPolicy="no-referrer-when-downgrade"
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
 
                         {/* iOS Safari Bottom Search Bar + Home Indicator */}
