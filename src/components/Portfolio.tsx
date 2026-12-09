@@ -42,48 +42,55 @@ export function Portfolio() {
   };
 
   return (
-    <section id="work" className="overflow-x-clip bg-white py-24 md:py-32">
-      <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-        {/* Centered Editorial Header */}
-        <motion.div
-          initial={{ opacity: 0, filter: "blur(6px)", y: 20 }}
-          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-[660px] text-center"
-        >
-          <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
-            Featured Projects
-          </span>
-          <h2 className="mt-5 text-[28px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[36px]">
-            <span className="block font-semibold">Real systems we have built,</span>
-            <span className="block font-normal text-[#202020]">
-              ready to explore.
+    <section id="work" className="overflow-x-clip">
+      {/* PART 1: AI Automation & Browser Systems — Distinct Warm Stone Band */}
+      <div className="border-y border-black/[0.07] bg-[#F3F2EE] py-20 md:py-28">
+        <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
+          {/* Centered Editorial Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-[660px] text-center"
+          >
+            <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
+              Featured Projects
             </span>
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.5] text-[#6F6F6F]">
-            Explore our AI automation case studies and tour our live full-stack
-            web platforms directly inside the mobile preview.
-          </p>
-        </motion.div>
+            <h2 className="mt-5 text-[28px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[36px]">
+              <span className="block font-semibold">
+                AI Automation &amp; Browser Systems
+              </span>
+              <span className="block font-normal text-[#202020]">
+                detailed case studies.
+              </span>
+            </h2>
+            <p className="mt-4 text-[16px] leading-[1.5] text-[#6F6F6F]">
+              Workflow pipelines and browser automations engineered to remove
+              repetitive manual operations.
+            </p>
+          </motion.div>
 
-        {/* Part 1: AI Automation & Extension Case Studies (No iPhone Mockup) */}
-        <div className="mt-14">
-          <div className="flex items-center justify-between">
+          <div className="mt-12 flex items-center justify-between">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
               AI Automation &amp; Browser Systems · Detailed Case Studies
             </p>
+            <span className="text-[11.5px] font-medium text-[#6F6F6F] md:hidden">
+              Swipe left / right →
+            </span>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
+
+          {/* Mobile: Horizontal Left-to-Right Snap Carousel | Desktop: 3-Column Grid */}
+          <div className="mt-4 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
             {automationCaseStudies.map((item) => (
               <article
                 key={item.slug}
-                className="card-light flex flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1"
+                className="card-light flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1 md:w-auto md:max-w-none"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
-                      {item.category}
+                      {item.engagementType}
                     </span>
                     <span className="text-[11px] font-medium text-[#202020]">
                       {item.status}
@@ -122,14 +129,30 @@ export function Portfolio() {
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Part 2: Live Web Platforms & AI Web Apps — Interactive iPhone Tour */}
-        <div className="mt-20 border-t border-black/[0.06] pt-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
-            Web Platforms &amp; AI Products · Interactive Mobile Tour
-          </p>
+      {/* PART 2: Live Web Platforms & AI Products — Crisp Pure White Band */}
+      <div className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
+                Web Platforms &amp; AI Products · Interactive Mobile Tour
+              </p>
+              <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#121212] sm:text-[30px]">
+                Tour live builds right inside the frame.
+              </h3>
+            </div>
+            <Link
+              href="/work"
+              className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#121212] hover:underline"
+            >
+              View all {PROJECTS.length} case studies
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Web Platform Selector List */}
             <div className="lg:col-span-6">
               <div className="space-y-2.5">
@@ -164,12 +187,12 @@ export function Portfolio() {
                           >
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <h3 className="text-[16.5px] font-semibold tracking-[-0.015em] text-[#121212]">
+                          <h4 className="text-[16.5px] font-semibold tracking-[-0.015em] text-[#121212]">
                             {project.name}
-                          </h3>
+                          </h4>
                         </div>
                         <span className="shrink-0 text-[11px] font-medium uppercase tracking-[0.06em] text-[#6F6F6F]">
-                          {project.category}
+                          {project.engagementType}
                         </span>
                       </div>
 
@@ -180,7 +203,7 @@ export function Portfolio() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{
-                              duration: 0.26,
+                              duration: 0.25,
                               ease: [0.22, 1, 0.36, 1],
                             }}
                             className="overflow-hidden"
@@ -230,36 +253,18 @@ export function Portfolio() {
                   );
                 })}
               </div>
-
-              <div className="mt-6 pl-2">
-                <Link
-                  href="/work"
-                  className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#121212] hover:underline"
-                >
-                  View all {PROJECTS.length} case studies
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
             </div>
 
-            {/* Right: Sleek iPhone 16 Pro Safari Preview (Web Platforms Only) */}
+            {/* Right: Sleek iPhone 16 Pro Safari Preview */}
             <div className="flex flex-col items-center lg:col-span-6">
               <motion.div
-                initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex flex-col items-center"
               >
-                <motion.div
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="relative w-[290px] sm:w-[310px]"
-                >
+                <div className="relative w-[290px] sm:w-[310px]">
                   <span
                     aria-hidden="true"
                     className="absolute -left-[2.5px] top-[96px] h-6 w-[3px] rounded-l-sm bg-[#3a3a40]"
@@ -307,13 +312,10 @@ export function Portfolio() {
                           <AnimatePresence mode="wait">
                             <motion.div
                               key={`${activeProject.slug}-${reloadKey}`}
-                              initial={{ opacity: 0, scale: 0.985 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              exit={{ opacity: 0, scale: 1.015 }}
-                              transition={{
-                                duration: 0.35,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.25 }}
                               className="relative h-full w-full overflow-hidden bg-white"
                             >
                               <iframe
@@ -372,7 +374,7 @@ export function Portfolio() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Carousel Controls */}
                 <div className="mt-6 flex items-center justify-center gap-4">

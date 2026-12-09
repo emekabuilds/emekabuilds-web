@@ -35,10 +35,10 @@ export function Process() {
       <div className="mx-auto max-w-[1400px] rounded-[40px] bg-[#111111] px-4 py-24 text-white md:rounded-[56px] md:px-10 md:py-28">
         <div className="mx-auto max-w-[1086px]">
           <motion.div
-            initial={{ opacity: 0, filter: "blur(6px)", y: 14 }}
-            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto max-w-[620px] text-center"
           >
             <span className="inline-flex h-[28px] items-center rounded-full bg-white/10 px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/15">
@@ -58,12 +58,12 @@ export function Process() {
             {steps.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, filter: "blur(6px)", y: 18 }}
-                whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.7,
-                  delay: idx * 0.08,
+                  duration: 0.5,
+                  delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="card-dark flex flex-col justify-between rounded-[24px] p-7"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const pillars = [
@@ -37,15 +38,15 @@ const pillars = [
 
 export function WhyEmekaBuilds() {
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="border-y border-black/[0.06] bg-[#F7F7F5] py-24 md:py-32">
       <div className="mx-auto max-w-[1086px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Sticky Editorial Intro */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Sticky Editorial Intro + Studio Visual */}
           <motion.div
-            initial={{ opacity: 0, filter: "blur(6px)", y: 16 }}
-            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
             <span className="inline-flex h-[28px] items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121212] shadow-framer">
@@ -64,10 +65,23 @@ export function WhyEmekaBuilds() {
               want reliable technical execution—without agency bloat or empty AI
               buzzwords.
             </p>
+
+            {/* Framed Editorial Studio Visual */}
+            <div className="mt-8 overflow-hidden rounded-[22px] border border-black/[0.07] bg-white p-2 shadow-framer-soft">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
+                <Image
+                  src="/images/studio-automation.jpg"
+                  alt="Emeka Builds modular system engineering visual"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </motion.div>
 
-          {/* Right: Clean Numbered Pillars */}
-          <div className="divide-y divide-black/[0.07] lg:col-span-7">
+          {/* Right: Elevated White Pillar Cards */}
+          <div className="space-y-3.5 lg:col-span-7">
             {pillars.map((pillar, idx) => (
               <motion.div
                 key={pillar.number}
@@ -75,14 +89,14 @@ export function WhyEmekaBuilds() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.6,
+                  duration: 0.55,
                   delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="py-6 first:pt-0 last:pb-0"
+                className="card-light rounded-[20px] p-6"
               >
                 <div className="flex items-start gap-4">
-                  <span className="mt-0.5 text-[12px] font-semibold tracking-[0.08em] text-[#6F6F6F]">
+                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.05] text-[11px] font-semibold text-[#121212]">
                     {pillar.number}
                   </span>
                   <div>

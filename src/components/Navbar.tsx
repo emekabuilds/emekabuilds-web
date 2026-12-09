@@ -20,9 +20,9 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -12, filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.7, ease: [0.39, 0.575, 0.565, 1] }}
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 inset-x-0 z-50 px-4 pt-4 md:pt-6"
     >
       <div className="mx-auto max-w-[960px] rounded-[12px] bg-white/75 px-4 backdrop-blur-md shadow-framer border border-black/[0.05]">

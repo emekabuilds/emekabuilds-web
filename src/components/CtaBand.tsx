@@ -20,10 +20,10 @@ export function CtaBand({
   return (
     <section className="px-2 py-12 sm:px-4 md:py-16">
       <motion.div
-        initial={{ opacity: 0, filter: "blur(6px)", y: 20 }}
-        whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto max-w-[1086px] overflow-hidden rounded-[36px] bg-[#111111] px-6 py-16 text-center text-white sm:px-12 md:py-20"
       >
         <h2 className="mx-auto max-w-[680px] text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[38px]">
