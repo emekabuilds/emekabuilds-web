@@ -152,6 +152,36 @@ export function ContactForm() {
       className="card-light space-y-5 rounded-[26px] p-7 sm:p-10"
       noValidate
     >
+      {/* Quick Service Selector for Faster Conversion */}
+      <div className="border-b border-black/[0.06] pb-5">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6F6F6F]">
+          What are you looking to start?
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {[
+            { label: "AI Automation Consultation", value: serviceOptions[0] },
+            { label: "Custom Software Build", value: serviceOptions[2] },
+            { label: "Sermon AI / Product", value: serviceOptions[5] },
+          ].map((preset) => {
+            const active = form.service === preset.value;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setForm((prev) => ({ ...prev, service: preset.value }))}
+                className={`rounded-[10px] px-3.5 py-2.5 text-left text-[12.5px] font-medium transition-all ${
+                  active
+                    ? "bg-[#202020] text-white shadow-framer"
+                    : "bg-black/[0.04] text-[#202020] hover:bg-black/[0.07]"
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Hidden Honeypot for Spam Bots */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>

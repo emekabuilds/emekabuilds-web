@@ -41,39 +41,39 @@ export const PROJECTS: CaseStudyProject[] = [
     engagementType: "Automation Demonstration",
     status: "Built & Demonstrated",
     summary:
-      "End-to-end automated content pipeline that prepares, formats, and schedules social media posts across channels—reducing repetitive manual publishing work.",
+      "Automated daily publishing workflow that handles topic discovery, AI-generated post copy, and scheduled publishing to LinkedIn and X at 9:00 AM.",
     problem:
-      "Maintaining consistent social media publishing requires repetitive formatting, caption writing, metadata preparation, and manual scheduling across platforms.",
+      "Maintaining a consistent daily presence on LinkedIn and X requires researching relevant topics, drafting platform-appropriate posts, and manually publishing on schedule every morning.",
     solution:
-      "Built an automated publishing workflow that ingests raw content inputs, applies structured AI formatting for channel-ready copy, and manages scheduled posting.",
+      "Built an automated publishing pipeline that discovers relevant topics, generates tailored post content with AI, and publishes on a daily 9:00 AM schedule to LinkedIn and X.",
     howItWorks: [
       {
         step: "01",
-        title: "Content Intake",
+        title: "Topic Discovery",
         detail:
-          "Raw content ideas, media assets, or source notes enter the automation pipeline in a structured format.",
+          "The workflow identifies relevant industry topics automatically so content creation does not start from a blank page.",
       },
       {
         step: "02",
-        title: "AI Formatting & Metadata",
+        title: "AI Content Generation",
         detail:
-          "An AI step generates platform-appropriate captions, hooks, and structured metadata aligned with brand guidelines.",
+          "AI drafts concise, platform-appropriate posts tailored for LinkedIn and X from the discovered topic.",
       },
       {
         step: "03",
-        title: "Scheduled Publishing",
+        title: "9:00 AM Scheduled Publishing",
         detail:
-          "Approved posts are queued and dispatched automatically to target social channels with execution status tracking.",
+          "A daily schedule publishes the generated posts automatically to LinkedIn and X at 9:00 AM.",
       },
     ],
     keyCapabilities: [
-      "Structured content intake and validation",
-      "AI-assisted caption and copy adaptation",
-      "Automated scheduling and publishing pipeline",
-      "Repeatable workflow designed for ongoing content operations",
+      "Automated topic discovery",
+      "AI-generated post copy for LinkedIn and X",
+      "Daily scheduled publishing at 9:00 AM",
+      "Eliminates manual morning posting routines",
     ],
-    stack: ["AI Workflows", "Platform APIs", "Automation Pipelines"],
-    stackLabel: "AI Workflows · API Integrations · Automation",
+    stack: ["AI Workflows", "LinkedIn API", "X API", "Scheduled Automation"],
+    stackLabel: "AI Workflows · LinkedIn & X · 9 AM Schedule",
     displayUrl: "automation · social-publishing",
     embedBlocked: true,
     featuredOnHome: true,

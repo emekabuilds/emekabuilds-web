@@ -95,39 +95,60 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right: Purpose, Philosophy & Product Ambition */}
-            <div className="space-y-6 lg:col-span-7">
+            {/* Right: Founder Introduction, Why Emeka Builds Exists, Engineering Philosophy & Long-Term Vision */}
+            <div className="space-y-8 lg:col-span-7">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6F6F6F]">
-                  Why Emeka Builds Exists
+                  Founder Introduction
                 </p>
-                <h2 className="mt-3 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#121212] sm:text-[32px]">
+                <h2 className="mt-2.5 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#121212] sm:text-[32px]">
                   Building intelligent systems. Automating business operations.
                   Engineering digital products.
                 </h2>
+                <p className="mt-4 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
+                  Emeka Builds is a founder-led AI Automation &amp; Software
+                  Studio serving businesses in Nigeria and internationally. Every
+                  project is approached with direct technical ownership—from
+                  understanding the operational bottleneck to shipping a clean,
+                  dependable system.
+                </p>
               </div>
 
-              <div className="space-y-5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
-                <p>
-                  Emeka Builds was started with a practical observation: too many
-                  capable businesses lose hours every week to repetitive manual
-                  processes—copying leads between tools, answering the same
-                  customer enquiries, or managing disconnected websites and
-                  spreadsheets.
+              <div className="border-t border-black/[0.06] pt-6">
+                <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#121212]">
+                  Why Emeka Builds exists
+                </h3>
+                <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
+                  Too many capable businesses lose hours every week to repetitive
+                  manual workflows—copying enquiries between tools, answering the
+                  same routine questions, or working around disconnected websites
+                  and spreadsheets. Emeka Builds exists to replace that friction
+                  with practical AI automation and custom software.
                 </p>
-                <p>
-                  Rather than acting as a generic agency that promises
-                  everything, Emeka Builds focuses on three connected
-                  disciplines: <strong className="font-semibold text-[#121212]">AI Automation</strong> as our
-                  primary commercial focus, <strong className="font-semibold text-[#121212]">Software Engineering</strong> for
-                  reliable digital platforms, and <strong className="font-semibold text-[#121212]">AI Products</strong> developed
-                  and owned in-house.
+              </div>
+
+              <div className="border-t border-black/[0.06] pt-6">
+                <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#121212]">
+                  Engineering philosophy
+                </h3>
+                <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
+                  We treat AI as an engineering tool, not a gimmick. That means
+                  clear architecture, verified integrations, maintainable code,
+                  and honest scoping—choosing the simplest reliable solution that
+                  delivers real operational value.
                 </p>
-                <p>
-                  We operate today as a founder-led studio—giving every client
-                  direct technical clarity from initial discovery to production
-                  deployment—while building toward a dedicated engineering team
-                  and expanding our own product line, starting with{" "}
+              </div>
+
+              <div className="border-t border-black/[0.06] pt-6">
+                <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#121212]">
+                  Long-term vision
+                </h3>
+                <p className="mt-2.5 text-[15.5px] leading-[1.7] text-[#6F6F6F]">
+                  While operating initially as a founder-led studio, our
+                  long-term vision is to grow a focused engineering team serving
+                  international clients across AI Automation and Software
+                  Engineering, while expanding our proprietary AI Products
+                  division—starting with{" "}
                   <Link
                     href="/ai-products"
                     className="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-80"
@@ -138,12 +159,12 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href="/contact?service=ai-automation"
                   className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
                 >
-                  Discuss a Project Directly
+                  Request an Automation Consultation
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
