@@ -162,7 +162,7 @@ export default function AboutPage() {
               <div className="pt-1">
                 <Link
                   href="/contact?service=ai-automation"
-                  className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                  className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
                 >
                   Request an Automation Consultation
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

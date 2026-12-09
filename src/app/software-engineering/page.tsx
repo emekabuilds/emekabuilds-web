@@ -102,13 +102,13 @@ export default function SoftwareEngineeringPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
               >
                 Discuss Your Software Project
               </Link>
               <Link
                 href="/work"
-                className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
+                className="inline-flex h-[44px] items-center justify-center rounded-full bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
               >
                 Explore Shipped Platforms
               </Link>

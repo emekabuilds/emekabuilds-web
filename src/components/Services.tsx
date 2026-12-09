@@ -55,14 +55,14 @@ export function Services() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/ai-automation"
-                  className="group inline-flex h-[42px] items-center gap-2 rounded-[10px] bg-white px-5 text-[13.5px] font-semibold text-[#121212] transition-all hover:bg-white/90"
+                  className="group inline-flex h-[42px] items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#121212] transition-all hover:bg-white/90"
                 >
                   Explore AI Automation
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/contact?service=ai-automation"
-                  className="inline-flex h-[42px] items-center rounded-[10px] border border-white/20 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-white/10"
+                  className="inline-flex h-[42px] items-center rounded-full border border-white/20 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-white/10"
                 >
                   Book Consultation
                 </Link>

@@ -351,7 +351,7 @@ export function Portfolio() {
             <div className="mt-8">
               <Link
                 href="/work"
-                className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
+                className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white transition-all hover:bg-black active:scale-[0.98]"
               >
                 View all {PROJECTS.length} case studies
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

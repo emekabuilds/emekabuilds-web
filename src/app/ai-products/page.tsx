@@ -91,14 +91,14 @@ export default function AiProductsPage() {
                   href="https://sermon-ai-nu.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[42px] items-center gap-1.5 rounded-[10px] bg-white px-5 text-[14px] font-semibold text-[#121212] transition-colors hover:bg-white/90"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-white px-5 text-[14px] font-semibold text-[#121212] transition-colors hover:bg-white/90"
                 >
                   Preview Sermon AI
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex h-[42px] items-center rounded-[10px] border border-white/20 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
+                  className="inline-flex h-[42px] items-center rounded-full border border-white/20 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
                 >
                   Request Early Access
                 </Link>

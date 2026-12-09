@@ -91,7 +91,7 @@ export default async function CaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[42px] items-center gap-1.5 rounded-[10px] bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
                 >
                   Visit Live Project
                   <ArrowUpRight className="h-4 w-4" />
@@ -102,7 +102,7 @@ export default async function CaseStudyPage({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[42px] items-center gap-1.5 rounded-[10px] bg-white/85 px-5 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-white/85 px-5 text-[14px] font-medium text-[#202020] shadow-framer transition-colors hover:bg-white"
                 >
                   View on GitHub
                   <ArrowUpRight className="h-4 w-4" />
@@ -210,7 +210,7 @@ export default async function CaseStudyPage({
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-[10px] bg-black/[0.045] px-3.5 py-1.5 text-[13px] font-medium text-[#121212]"
+                      className="rounded-full bg-black/[0.045] px-3.5 py-1.5 text-[13px] font-medium text-[#121212]"
                     >
                       {tech}
                     </span>

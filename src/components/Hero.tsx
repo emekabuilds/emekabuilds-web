@@ -81,13 +81,13 @@ export function Hero() {
           >
             <Link
               href="/contact?service=ai-automation"
-              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-all hover:bg-black active:scale-[0.98]"
+              className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#202020] px-7 text-[14px] font-medium text-white shadow-framer transition-all hover:bg-black active:scale-[0.98]"
             >
               Discuss Your Project
             </Link>
             <Link
               href="/work"
-              className="inline-flex h-[44px] items-center justify-center rounded-[10px] bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer backdrop-blur-sm transition-all hover:bg-white active:scale-[0.98]"
+              className="inline-flex h-[44px] items-center justify-center rounded-full bg-white/80 px-6 text-[14px] font-medium text-[#202020] shadow-framer backdrop-blur-sm transition-all hover:bg-white active:scale-[0.98]"
             >
               Explore Our Work
             </Link>

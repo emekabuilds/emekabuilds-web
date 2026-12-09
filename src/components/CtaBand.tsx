@@ -35,7 +35,7 @@ export function CtaBand({
         <div className="mt-8 flex justify-center">
           <Link
             href={href}
-            className="group inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-white px-7 text-[14px] font-semibold tracking-[-0.14px] text-[#121212] transition-all hover:bg-white/90 active:scale-[0.98]"
+            className="group inline-flex h-[44px] items-center gap-2 rounded-full bg-white px-7 text-[14px] font-semibold tracking-[-0.14px] text-[#121212] transition-all hover:bg-white/90 active:scale-[0.98]"
           >
             {ctaLabel}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

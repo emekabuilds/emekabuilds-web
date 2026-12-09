@@ -142,7 +142,7 @@ export function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/contact"
-              className="inline-flex h-[34px] items-center justify-center rounded-[10px] bg-[#202020] px-4 text-[13.5px] font-medium tracking-[-0.14px] text-white shadow-framer transition-all hover:bg-black active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020]"
+              className="inline-flex h-[34px] items-center justify-center rounded-full bg-[#202020] px-4 text-[13.5px] font-medium tracking-[-0.14px] text-white shadow-framer transition-all hover:bg-black active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020]"
             >
               Discuss Your Project
             </Link>
@@ -187,7 +187,7 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex h-[40px] items-center justify-center rounded-[10px] bg-[#202020] text-[14px] font-medium text-white"
+                className="mt-2 inline-flex h-[40px] items-center justify-center rounded-full bg-[#202020] text-[14px] font-medium text-white"
               >
                 Discuss Your Project
               </Link>
