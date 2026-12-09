@@ -132,8 +132,8 @@ export function Portfolio() {
             </h3>
           </div>
 
-          {/* Sleek Single-Row Spring Pill Switcher */}
-          <div className="no-scrollbar mt-9 -mx-4 flex items-center justify-start gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:justify-center sm:px-0">
+          {/* Clean Wrapped Pill Switcher — Zero Cut-off on Any Screen */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2">
             {webTourProjects.map((project, idx) => {
               const isActive = idx === safeIndex;
               return (
@@ -307,8 +307,11 @@ export function Portfolio() {
                   <div className="rounded-[52px] bg-gradient-to-b from-[#3f3f46] via-[#27272a] to-[#3f3f46] p-[2.5px] shadow-[0_32px_70px_-20px_rgba(0,0,0,0.38)]">
                     <div className="rounded-[49.5px] bg-[#0b0b0d] p-[9px]">
                       <div
-                        className="relative flex w-full flex-col overflow-hidden rounded-[41px] bg-white"
-                        style={{ aspectRatio: "390 / 844" }}
+                        className="relative isolate flex w-full flex-col overflow-hidden rounded-[41px] bg-white"
+                        style={{
+                          aspectRatio: "390 / 844",
+                          clipPath: "inset(0 round 41px)",
+                        }}
                       >
                         {/* iOS Status Bar + Dynamic Island */}
                         <div className="relative z-20 flex h-[42px] shrink-0 items-center justify-between bg-white px-6 pt-1">
