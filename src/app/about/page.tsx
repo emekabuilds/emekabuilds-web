@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -62,21 +63,16 @@ export default function AboutPage() {
             {/* Left: Founder Portrait Frame & Verified Info */}
             <div className="lg:col-span-5">
               <div className="card-light overflow-hidden rounded-[28px] p-5">
-                {/* Clean Portrait Placeholder Ready for Founder Photo */}
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[20px] border border-dashed border-black/15 bg-[#FAFAFA] p-8 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#202020] text-[18px] font-semibold tracking-wider text-white">
-                    EB
-                  </div>
-                  <p className="mt-4 text-[13px] font-semibold text-[#121212]">
-                    Founder Portrait
-                  </p>
-                  <p className="mt-1 max-w-[220px] text-[12px] leading-relaxed text-[#6F6F6F]">
-                    Add your verified portrait image to{" "}
-                    <code className="rounded bg-black/[0.05] px-1.5 py-0.5 text-[11px]">
-                      public/founder.jpg
-                    </code>{" "}
-                    when ready.
-                  </p>
+                {/* Verified Founder Portrait */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#111111]">
+                  <Image
+                    src="/founder.jpg"
+                    alt="Emeka — Founder & Principal Engineer at EmekaBuilds"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover object-center"
+                    priority
+                  />
                 </div>
 
                 <div className="mt-5 px-1">
