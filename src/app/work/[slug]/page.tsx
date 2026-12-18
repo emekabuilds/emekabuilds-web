@@ -86,7 +86,7 @@ export default async function CaseStudyPage({
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {project.liveUrl && (
+              {project.liveUrl ? (
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -96,7 +96,15 @@ export default async function CaseStudyPage({
                   Visit Live Project
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-              )}
+              ) : project.slug === "sermon-ai" ? (
+                <Link
+                  href="/contact?service=ai-products"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-full bg-[#202020] px-6 text-[14px] font-medium text-white shadow-framer transition-colors hover:bg-black"
+                >
+                  Request Sermon AI Access
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              ) : null}
               {project.repoUrl && (
                 <a
                   href={project.repoUrl}

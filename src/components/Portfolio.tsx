@@ -19,7 +19,9 @@ const automationCaseStudies = PROJECTS.filter(
 );
 
 const webTourProjects = PROJECTS.filter(
-  (p) => p.category !== "AI & Automation" && Boolean(p.liveUrl)
+  (p) =>
+    p.category !== "AI & Automation" &&
+    (Boolean(p.liveUrl) || p.slug === "sermon-ai")
 ).sort((a, b) => Number(Boolean(a.embedBlocked)) - Number(Boolean(b.embedBlocked)));
 
 export function Portfolio() {
@@ -245,7 +247,7 @@ export function Portfolio() {
                         Read Case Study
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </Link>
-                      {activeProject.liveUrl && (
+                      {activeProject.liveUrl ? (
                         <a
                           href={activeProject.liveUrl}
                           target="_blank"
@@ -255,7 +257,15 @@ export function Portfolio() {
                           Open Live Site
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
-                      )}
+                      ) : activeProject.slug === "sermon-ai" ? (
+                        <Link
+                          href="/contact?service=ai-products"
+                          className="inline-flex h-[44px] items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-[13.5px] font-medium text-[#121212] transition-colors hover:bg-black/[0.03]"
+                        >
+                          Request Access Link
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      ) : null}
                       {activeProject.repoUrl && (
                         <a
                           href={activeProject.repoUrl}
@@ -394,7 +404,7 @@ export function Portfolio() {
                                       </div>
                                     </div>
 
-                                    {project.liveUrl && (
+                                    {project.liveUrl ? (
                                       <a
                                         href={project.liveUrl}
                                         target="_blank"
@@ -404,6 +414,14 @@ export function Portfolio() {
                                         Open {project.name}
                                         <ArrowUpRight className="h-3.5 w-3.5" />
                                       </a>
+                                    ) : (
+                                      <Link
+                                        href="/contact?service=ai-products"
+                                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#202020] py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black"
+                                      >
+                                        Request Access Link
+                                        <ArrowUpRight className="h-3.5 w-3.5" />
+                                      </Link>
                                     )}
                                   </div>
                                 ) : (
